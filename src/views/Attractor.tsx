@@ -25,9 +25,9 @@ const Attractor = () => {
       {showVerification && (
         <Popup
           title={
-            <div>
+            <>
               Are you <em>13</em> years or older?
-            </div>
+            </>
           }
           actionPrimary={() => navigate('/main')}
           actionSecondary={declineVerification}
