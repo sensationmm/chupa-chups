@@ -9,7 +9,7 @@ type IPopup = {
   labelPrimary?: string;
   actionPrimary: IButton['onClick'];
   labelSecondary?: string;
-  actionSecondary: IButton['onClick'];
+  actionSecondary?: IButton['onClick'];
 };
 
 const Popup: FC<IPopup> = ({
@@ -27,7 +27,7 @@ const Popup: FC<IPopup> = ({
         <Styled.Content>{children}</Styled.Content>
         <Styled.Actions>
           <Button label={labelPrimary} onClick={actionPrimary} />
-          <Button type='secondary' label={labelSecondary} onClick={actionSecondary} />
+          {actionSecondary && <Button type='secondary' label={labelSecondary} onClick={actionSecondary} />}
         </Styled.Actions>
         <Styled.Logo>
           <Logo />
