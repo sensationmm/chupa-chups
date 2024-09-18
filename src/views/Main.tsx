@@ -14,6 +14,7 @@ import { ReactComponent as ChupaHappy } from '../assets/images/emotions/happy.sv
 import { ReactComponent as ChupaNeutral } from '../assets/images/emotions/neutral.svg';
 import { ReactComponent as ChupaSad } from '../assets/images/emotions/sad.svg';
 import { ReactComponent as ChupaSurprise } from '../assets/images/emotions/surprise.svg';
+import ChupaBotFallback from '../components/ChupaBotFallback/ChupBotFallback';
 
 type stateType = { model: any; facingMode: string; isModelSet: boolean };
 
@@ -82,7 +83,7 @@ const Main = () => {
   const getEmotion = (emotion?: IEmotion) => {
     switch (emotion) {
       case undefined:
-        return <div />;
+        return <ChupaBotFallback />;
       case 'angry':
         return <ChupaAngry />;
       case 'disgust':
