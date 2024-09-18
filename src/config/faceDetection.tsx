@@ -15,7 +15,6 @@ const locateFaceDetectionFile = (file: string): string =>
 const FACE_DETECTION_PROPS: IFaceDetectionOptions = {
   faceDetectionOptions: {
     model: 'short',
-    // minDetectionConfidence: 0.6,
   },
   faceDetection: new FaceDetection.FaceDetection({
     locateFile: (file) => locateFaceDetectionFile(file),

@@ -15,9 +15,9 @@ const magnifyResults = (listOfEmotions: string[]) =>
     getEmotionNearToItsScore(listOfEmotions),
     getListOfEmotionsSorted,
     R.reverse,
-    R.nth(0),
-    R.dropLast(1),
-    R.join('')
+    R.nth(0)
+    // R.dropLast(1),
+    // R.join('')
   );
 
 export default magnifyResults;

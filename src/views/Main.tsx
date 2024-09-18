@@ -30,7 +30,7 @@ const Main = () => {
 
   const $webcamContainer = useRef<HTMLDivElement>(null);
   let canvasRef = useRef<HTMLCanvasElement>(null);
-  const [emotion, setEmotion] = useState<IEmotion>('neutral');
+  const [emotion, setEmotion] = useState<IEmotion | undefined>('neutral');
 
   const [state, setState]: [stateType, Function] = useState(_init_state);
 
@@ -56,8 +56,9 @@ const Main = () => {
         boundingBox,
         state.model
       );
-
-      setEmotion(predictedEmotion as IEmotion);
+      !predictedEmotion
+        ? setEmotion(undefined)
+        : parseInt(predictedEmotion?.[1] as string) > 60 && setEmotion(predictedEmotion?.[0] as IEmotion);
 
       animationFrameId = window.requestAnimationFrame(render);
       return window.cancelAnimationFrame(animationFrameId); // Moved from after render??
