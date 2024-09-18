@@ -1,12 +1,130 @@
-import * as Styled from './Attractor.styles';
-import { ReactComponent as ChupaHead } from '../assets/images/chupa-head.svg';
+import * as Styled from './Main.styles';
+import { useFaceDetection } from 'react-use-face-detection';
+import { FACE_DETECTION_PROPS } from '../config/faceDetection';
+import { RefObject, useEffect, useRef, useState } from 'react';
+import Webcam from 'react-webcam';
+import drawOnCanvas from '../utils/canvas';
+import { loadModel } from '../utils/tensorflowModel';
+import * as tf from '@tensorflow/tfjs';
+
+import { ReactComponent as ChupaAngry } from '../assets/images/emotions/angry.svg';
+import { ReactComponent as ChupaDisgust } from '../assets/images/emotions/disgust.svg';
+import { ReactComponent as ChupaFear } from '../assets/images/emotions/fear.svg';
+import { ReactComponent as ChupaHappy } from '../assets/images/emotions/happy.svg';
+import { ReactComponent as ChupaNeutral } from '../assets/images/emotions/neutral.svg';
+import { ReactComponent as ChupaSad } from '../assets/images/emotions/sad.svg';
+import { ReactComponent as ChupaSurprise } from '../assets/images/emotions/surprise.svg';
+
+type stateType = { model: any; facingMode: string; isModelSet: boolean };
+
+type IEmotion = 'neutral' | 'angry' | 'happy' | 'sad' | 'fear' | 'disgust' | 'surprise';
+
+const _init_state = {
+  model: null,
+  isModelSet: false,
+  facingMode: 'user',
+};
 
 const Main = () => {
+  const { webcamRef, boundingBox } = useFaceDetection(FACE_DETECTION_PROPS);
+
+  const $webcamContainer = useRef<HTMLDivElement>(null);
+  let canvasRef = useRef<HTMLCanvasElement>(null);
+  const [emotion, setEmotion] = useState<IEmotion>('neutral');
+
+  const [state, setState]: [stateType, Function] = useState(_init_state);
+
+  const webcamConstraints = {
+    width: $webcamContainer.current?.clientWidth,
+    height: $webcamContainer.current?.clientHeight,
+    facingMode: 'user',
+  };
+
+  const zoom = 1.2;
+  const aspectRatio = ($webcamContainer.current?.clientWidth || 0) / ($webcamContainer.current?.clientHeight || 0);
+  const canvasWidth = ($webcamContainer.current?.clientWidth || 0) * zoom;
+  const canvasHeight = ($webcamContainer.current?.clientHeight || 0) * (zoom * aspectRatio);
+
+  useEffect(() => {
+    const context = canvasRef.current?.getContext('2d') as CanvasRenderingContext2D;
+    let animationFrameId: number;
+    const render = () => {
+      const predictedEmotion = drawOnCanvas(
+        state,
+        context,
+        (webcamRef as RefObject<Webcam>)?.current?.video as CanvasImageSource,
+        boundingBox,
+        state.model
+      );
+
+      setEmotion(predictedEmotion as IEmotion);
+
+      animationFrameId = window.requestAnimationFrame(render);
+      return window.cancelAnimationFrame(animationFrameId); // Moved from after render??
+    };
+    render();
+  }, [canvasRef, webcamRef, boundingBox, state]);
+
+  useEffect(() => {
+    if (!state.isModelSet) {
+      // MODEL EMOTION RECOGNITION
+      tf.ready().then(() =>
+        loadModel(
+          'https://raw.githubusercontent.com/clementreiffers/emotion-recognition-website/main/resnet50js_ferplus/model.json',
+          setState,
+          state
+        )
+      );
+    }
+  }, [state, setState]);
+
+  const getEmotion = (emotion?: IEmotion) => {
+    switch (emotion) {
+      case undefined:
+        return <div />;
+      case 'angry':
+        return <ChupaAngry />;
+      case 'disgust':
+        return <ChupaDisgust />;
+      case 'fear':
+        return <ChupaFear />;
+      case 'happy':
+        return <ChupaHappy />;
+      case 'sad':
+        return <ChupaSad />;
+      case 'surprise':
+        return <ChupaSurprise />;
+      case 'neutral':
+      default:
+        return <ChupaNeutral />;
+    }
+  };
+
   return (
     <Styled.Container>
-      <Styled.Video>
-        <ChupaHead />
-      </Styled.Video>
+      <Styled.ChupBot ref={$webcamContainer}>
+        {getEmotion(emotion)}
+        <canvas
+          ref={canvasRef}
+          width={canvasWidth}
+          height={canvasHeight}
+          className='canvas'
+          style={{ display: 'none' }}
+        />
+        <Webcam
+          audio={false}
+          width={webcamConstraints.width}
+          height={webcamConstraints.height}
+          mirrored={true}
+          ref={webcamRef}
+          videoConstraints={webcamConstraints}
+          style={{ display: 'none' }}
+        />
+      </Styled.ChupBot>
+
+      {!emotion && <Styled.Warning>Stand in front of the Camera!</Styled.Warning>}
+
+      <Styled.Navigation>Nav</Styled.Navigation>
     </Styled.Container>
   );
 };
