@@ -6,6 +6,7 @@ export const Container = styled.div<{
   type: IBubbleType;
   highlight: boolean;
   paddingSmall: boolean;
+  centered: boolean;
   align: IBubbleSpeech;
 }>`
   border-radius: 45px;
@@ -14,7 +15,7 @@ export const Container = styled.div<{
   box-shadow: 10px 10px 0px ${palette.primary.contrast};
   color: ${(props) =>
     props.type === 'grey' ? palette.grey.dark : props.type === 'yellow' ? palette.primary.main : '#fff'};
-  text-align: ${(props) => (props.align === 'right' ? 'right' : 'left')};
+  text-align: ${(props) => (props.centered ? 'center' : props.align === 'right' ? 'right' : 'left')};
   background: ${(props) =>
       props.type === 'grey'
         ? palette.grey.regular

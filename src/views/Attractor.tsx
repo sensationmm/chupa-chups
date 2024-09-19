@@ -17,7 +17,7 @@ const Attractor = () => {
     <Styled.Container onClick={() => setShowVerification(true)}>
       <Styled.Video>Videos coming soon</Styled.Video>
       <Styled.Cta>
-        <Bubble type='grey' hasHighlight speech='left'>
+        <Bubble type='grey' hasHighlight speech='left' centered>
           Touch to Start
         </Bubble>
       </Styled.Cta>

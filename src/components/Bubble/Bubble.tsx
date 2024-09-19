@@ -13,6 +13,7 @@ type IBubble = {
   hasHighlight?: boolean;
   children: any;
   paddingSmall?: boolean;
+  centered?: boolean;
 };
 
 const Bubble: FC<IBubble> = ({
@@ -20,10 +21,17 @@ const Bubble: FC<IBubble> = ({
   speech = 'none',
   hasHighlight = false,
   paddingSmall = false,
+  centered = false,
   children,
 }) => {
   return (
-    <Styled.Container type={type} highlight={hasHighlight} paddingSmall={paddingSmall} align={speech}>
+    <Styled.Container
+      type={type}
+      highlight={hasHighlight}
+      paddingSmall={paddingSmall}
+      align={speech}
+      centered={centered}
+    >
       {children}
       {speech !== 'none' && (
         <Styled.Speech type={speech}>
