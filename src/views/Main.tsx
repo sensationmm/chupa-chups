@@ -15,6 +15,7 @@ import { ReactComponent as ChupaNeutral } from '../assets/images/emotions/neutra
 import { ReactComponent as ChupaSad } from '../assets/images/emotions/sad.svg';
 import { ReactComponent as ChupaSurprise } from '../assets/images/emotions/surprise.svg';
 import ChupaBotFallback from '../components/ChupaBotFallback/ChupBotFallback';
+import Navigation from '../components/Navigation/Navigation';
 
 type stateType = { model: any; facingMode: string; isModelSet: boolean };
 
@@ -126,7 +127,9 @@ const Main = () => {
 
       {!emotion && <Styled.Warning>Stand in front of the Camera!</Styled.Warning>}
 
-      <Styled.Navigation>Nav</Styled.Navigation>
+      <Styled.Navigation>
+        <Navigation />
+      </Styled.Navigation>
     </Styled.Container>
   );
 };

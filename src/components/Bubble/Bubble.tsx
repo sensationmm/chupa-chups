@@ -12,14 +12,21 @@ type IBubble = {
   speech?: IBubbleSpeech;
   hasHighlight?: boolean;
   children: any;
+  paddingSmall?: boolean;
 };
 
-const Bubble: FC<IBubble> = ({ type = 'grey', speech = 'none', hasHighlight = false, children }) => {
+const Bubble: FC<IBubble> = ({
+  type = 'grey',
+  speech = 'none',
+  hasHighlight = false,
+  paddingSmall = false,
+  children,
+}) => {
   return (
-    <Styled.Container type={type} highlight={hasHighlight}>
+    <Styled.Container type={type} highlight={hasHighlight} paddingSmall={paddingSmall} align={speech}>
       {children}
       {speech !== 'none' && (
-        <Styled.Speech>
+        <Styled.Speech type={speech}>
           <SpeechIcon
             style={{
               color:

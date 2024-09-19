@@ -5,6 +5,9 @@ import reportWebVitals from './reportWebVitals';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import Attractor from './views/Attractor';
 import Main from './views/Main';
+import Games from './views/Games';
+import Facts from './views/Facts';
+import PhotoBooth from './views/PhotoBooth';
 
 const router = createBrowserRouter([
   {
@@ -18,6 +21,18 @@ const router = createBrowserRouter([
       {
         path: '/main',
         Component: Main,
+      },
+      {
+        path: '/photo-booth',
+        Component: PhotoBooth,
+      },
+      {
+        path: '/games',
+        Component: Games,
+      },
+      {
+        path: '/facts',
+        Component: Facts,
       },
     ],
   },

@@ -1,8 +1,20 @@
 import styled from 'styled-components';
 import palette from '../../colors';
-import { IBubbleType } from './Bubble';
+import { IBubbleSpeech, IBubbleType } from './Bubble';
 
-export const Container = styled.div<{ type: IBubbleType; highlight: boolean }>`
+export const Container = styled.div<{
+  type: IBubbleType;
+  highlight: boolean;
+  paddingSmall: boolean;
+  align: IBubbleSpeech;
+}>`
+  border-radius: 45px;
+  justify-self: flex-end;
+  padding: ${(props) => (props.paddingSmall ? '20px' : '45px 40px 25px 40px')};
+  box-shadow: 10px 10px 0px ${palette.primary.contrast};
+  color: ${(props) =>
+    props.type === 'grey' ? palette.grey.dark : props.type === 'yellow' ? palette.primary.main : '#fff'};
+  text-align: ${(props) => (props.align === 'right' ? 'right' : 'left')};
   background: ${(props) =>
       props.type === 'grey'
         ? palette.grey.regular
@@ -19,15 +31,17 @@ export const Container = styled.div<{ type: IBubbleType; highlight: boolean }>`
               : palette.primary.light
           } 0%, transparent 20%)`
         : ''};
-  border-radius: 45px;
-  padding: 33px 100px 25px 100px;
-  box-shadow: 10px 10px 0px ${palette.primary.contrast};
-  color: ${(props) =>
-    props.type === 'grey' ? palette.grey.dark : props.type === 'yellow' ? palette.primary.main : '#fff'};
+
+  > svg {
+    width: 100%;
+    display: block;
+  }
 `;
 
-export const Speech = styled.div`
+export const Speech = styled.div<{ type: IBubbleSpeech }>`
   position: absolute;
   bottom: -60px;
-  left: 0;
+  left: ${(props) => (props.type === 'left' ? 0 : 'auto')};
+  right: ${(props) => (props.type === 'right' ? 0 : 'auto')};
+  transform: ${(props) => (props.type === 'right' ? 'scaleX(-1)' : '')};
 `;

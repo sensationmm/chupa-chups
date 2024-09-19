@@ -63,6 +63,10 @@ export const GlobalStyles = createGlobalStyle`
     text-transform: uppercase;
   }
 
+  .fontLight {
+    font-family: 'ChampionBantamweight';
+  }
+
   p {
     font-family: Helvetica, sans-serif;
     text-transform: none;

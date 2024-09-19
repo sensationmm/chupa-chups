@@ -2,8 +2,8 @@ import styled, { keyframes } from 'styled-components';
 
 export const Container = styled.div`
   display: grid;
-  grid-template-rows: 1fr 0.8fr;
-  grid-row-gap: 200px;
+  grid-template-rows: 1fr 0.9fr;
+  grid-row-gap: 120px;
   height: 100%;
 `;
 
@@ -28,13 +28,11 @@ const pulseAnimation = keyframes`
 export const Warning = styled.div`
   position: fixed;
   width: 100vw;
-  top: 50vh;
+  top: 47vh;
   left: 0;
   text-align: center;
-  font-size: 30px;
+  font-size: 40px;
   animation: ${pulseAnimation} 2s infinite;
 `;
 
-export const Navigation = styled.div`
-  border: 1px solid green;
-`;
+export const Navigation = styled.div``;
