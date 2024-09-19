@@ -8,14 +8,21 @@ export const Container = styled.div`
 `;
 
 export const ChupBot = styled.div`
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   overflow: hidden;
+`;
 
-  svg {
-    max-width: 100%;
-  }
+export const ChupBotHead = styled.div`
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: translateX(-50%) translateY(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 `;
 
 const pulseAnimation = keyframes`

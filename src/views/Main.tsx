@@ -1,7 +1,7 @@
 import * as Styled from './Main.styles';
 import { useFaceDetection } from 'react-use-face-detection';
 import { FACE_DETECTION_PROPS } from '../config/faceDetection';
-import { RefObject, useEffect, useRef, useState } from 'react';
+import { RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import Webcam from 'react-webcam';
 import drawOnCanvas from '../utils/canvas';
 import { loadModel } from '../utils/tensorflowModel';
@@ -21,6 +21,8 @@ type stateType = { model: any; facingMode: string; isModelSet: boolean };
 
 type IEmotion = 'neutral' | 'angry' | 'happy' | 'sad' | 'fear' | 'disgust' | 'surprise';
 
+type IEmojiLocation = { x: string; y: string };
+
 const _init_state = {
   model: null,
   isModelSet: false,
@@ -33,6 +35,8 @@ const Main = () => {
   const $webcamContainer = useRef<HTMLDivElement>(null);
   let canvasRef = useRef<HTMLCanvasElement>(null);
   const [emotion, setEmotion] = useState<IEmotion | undefined>('neutral');
+  const originalLocation = useMemo<IEmojiLocation>(() => ({ x: '50%', y: '50%' }), []);
+  const [location, setLocation] = useState<IEmojiLocation>(originalLocation);
 
   const [state, setState]: [stateType, Function] = useState(_init_state);
 
@@ -47,7 +51,22 @@ const Main = () => {
   const canvasWidth = ($webcamContainer.current?.clientWidth || 0) * zoom;
   const canvasHeight = ($webcamContainer.current?.clientHeight || 0) * (zoom * aspectRatio);
 
+  const convertLocation = (loc: number, type: 'x' | 'y') => {
+    const adjustment = type === 'y' ? 90 : 100;
+    return `${adjustment - loc * 100}%`;
+  };
+
   useEffect(() => {
+    const setEmoji = (emoji: IEmotion, confidence: string, locationX: number, locationY: number) => {
+      parseInt(confidence) > 60 && setEmotion(emoji);
+      setLocation({ x: convertLocation(locationX, 'x'), y: convertLocation(locationY, 'y') });
+    };
+
+    const clearEmoji = () => {
+      setEmotion(undefined);
+      setLocation(originalLocation);
+    };
+
     const context = canvasRef.current?.getContext('2d') as CanvasRenderingContext2D;
     let animationFrameId: number;
     const render = () => {
@@ -58,15 +77,17 @@ const Main = () => {
         boundingBox,
         state.model
       );
+      const emotionResult = predictedEmotion?.[0] as IEmotion;
+      const emotionConfidence = predictedEmotion?.[1] as string;
       !predictedEmotion
-        ? setEmotion(undefined)
-        : parseInt(predictedEmotion?.[1] as string) > 60 && setEmotion(predictedEmotion?.[0] as IEmotion);
+        ? clearEmoji()
+        : setEmoji(emotionResult, emotionConfidence, boundingBox[0]?.xCenter, boundingBox[0]?.yCenter);
 
       animationFrameId = window.requestAnimationFrame(render);
       return window.cancelAnimationFrame(animationFrameId); // Moved from after render??
     };
     render();
-  }, [canvasRef, webcamRef, boundingBox, state]);
+  }, [canvasRef, webcamRef, boundingBox, state, originalLocation]);
 
   useEffect(() => {
     if (!state.isModelSet) {
@@ -106,7 +127,7 @@ const Main = () => {
   return (
     <Styled.Container>
       <Styled.ChupBot ref={$webcamContainer}>
-        {getEmotion(emotion)}
+        <Styled.ChupBotHead style={{ left: location.x, top: location.y }}>{getEmotion(emotion)}</Styled.ChupBotHead>
         <canvas
           ref={canvasRef}
           width={canvasWidth}
