@@ -16,13 +16,14 @@ export const Container = styled.div<{
   color: ${(props) =>
     props.type === 'grey' ? palette.grey.dark : props.type === 'yellow' ? palette.primary.main : '#fff'};
   text-align: ${(props) => (props.centered ? 'center' : props.align === 'right' ? 'right' : 'left')};
-  background: ${(props) =>
+  background: ${(props) => {
+    return `${
       props.type === 'grey'
         ? palette.grey.regular
         : props.type === 'yellow'
         ? palette.secondary.main
-        : palette.primary.main}
-    ${(props) =>
+        : palette.primary.main
+    } ${
       props.highlight
         ? `linear-gradient(180deg, ${
             props.type === 'grey'
@@ -31,7 +32,9 @@ export const Container = styled.div<{
               ? palette.secondary.light
               : palette.primary.light
           } 0%, transparent 20%)`
-        : ''};
+        : ''
+    }`;
+  }};
 
   > svg {
     width: 100%;
