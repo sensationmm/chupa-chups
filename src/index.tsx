@@ -7,7 +7,7 @@ import Attractor from './views/Attractor';
 import Main from './views/Main';
 import Games from './views/Games';
 import Facts from './views/Facts';
-import PhotoBooth from './views/PhotoBooth';
+import PhotoBooth from './views/PhotoBooth/PhotoBooth';
 
 const router = createBrowserRouter([
   {

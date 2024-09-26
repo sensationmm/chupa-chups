@@ -48,6 +48,7 @@
     ]
   },
   "devDependencies": {
+    "@babel/plugin-proposal-private-property-in-object": "*",
     "@types/lodash": "^4.17.7",
     "@types/ramda": "^0.30.2"
   }

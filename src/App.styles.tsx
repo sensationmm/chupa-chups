@@ -58,9 +58,13 @@ export const GlobalStyles = createGlobalStyle`
   }
 
   button {
-    font-family: 'ChampionBantamweight';
+    font-family: 'ChampionHeavyweight';
     font-size: 67px;
     text-transform: uppercase;
+  }
+
+  svg {
+    text-transform: none;
   }
 
   .fontLight {
@@ -72,6 +76,15 @@ export const GlobalStyles = createGlobalStyle`
     text-transform: none;
     font-size: 50px;
     text-align: center;
+
+    &.small {
+      font-size: 24px;
+      text-align: left;
+    }
+
+    &.bold {
+      font-weight: bold;
+    }
   }
 
   div {
