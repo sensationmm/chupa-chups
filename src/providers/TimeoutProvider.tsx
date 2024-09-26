@@ -29,7 +29,7 @@ export function TimeoutProvider({ children }: ITimeoutProvider) {
       clearTimeout(idleRef.current);
 
       idleRef.current = setTimeout(() => {
-        // setShowIdleModal(true);
+        setShowIdleModal(true);
       }, 30000);
     };
 
