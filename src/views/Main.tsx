@@ -1,6 +1,4 @@
 import * as Styled from './Main.styles';
-import { useFaceDetection } from 'react-use-face-detection';
-import { FACE_DETECTION_PROPS } from '../config/faceDetection';
 import { RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import Webcam from 'react-webcam';
 import drawOnCanvas from '../utils/canvas';
@@ -16,6 +14,7 @@ import { ReactComponent as ChupaSad } from '../assets/images/emotions/sad.svg';
 import { ReactComponent as ChupaSurprise } from '../assets/images/emotions/surprise.svg';
 import ChupaBotFallback from '../components/ChupaBotFallback/ChupBotFallback';
 import Navigation from '../components/Navigation/Navigation';
+import { useFaceDetectionContext } from '../context/FaceDetectionContext';
 
 type stateType = { model: any; facingMode: string; isModelSet: boolean };
 
@@ -30,7 +29,7 @@ const _init_state = {
 };
 
 const Main = () => {
-  const { webcamRef, boundingBox } = useFaceDetection(FACE_DETECTION_PROPS);
+  const { webcamRef, boundingBox } = useFaceDetectionContext();
 
   const $webcamContainer = useRef<HTMLDivElement>(null);
   let canvasRef = useRef<HTMLCanvasElement>(null);
