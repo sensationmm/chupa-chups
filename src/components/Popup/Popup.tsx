@@ -3,13 +3,15 @@ import * as Styled from './Popup.styles';
 import Button, { IButton } from '../Button/Button';
 import { ReactComponent as Logo } from '../../assets/images/chupa-chups-logo.svg';
 
-type IPopup = {
+export type IPopup = {
   title: string | JSX.Element;
   children: any;
   labelPrimary?: string;
   actionPrimary: IButton['onClick'];
   labelSecondary?: string;
   actionSecondary?: IButton['onClick'];
+  showLogo?: boolean;
+  type?: 'primary' | 'secondary';
 };
 
 const Popup: FC<IPopup> = ({
@@ -19,19 +21,26 @@ const Popup: FC<IPopup> = ({
   labelSecondary = 'No',
   actionSecondary,
   children,
+  showLogo = true,
+  type = 'primary',
 }) => {
   return (
     <Styled.Container>
-      <Styled.Popup>
+      <Styled.Popup type={type}>
         <Styled.Header>{title}</Styled.Header>
+
         <Styled.Content>{children}</Styled.Content>
+
         <Styled.Actions>
-          <Button label={labelPrimary} onClick={actionPrimary} />
-          {actionSecondary && <Button type='secondary' label={labelSecondary} onClick={actionSecondary} />}
+          <Button type='secondary' label={labelPrimary} onClick={actionPrimary} />
+          {actionSecondary && <Button type='tertiary' label={labelSecondary} onClick={actionSecondary} />}
         </Styled.Actions>
-        <Styled.Logo>
-          <Logo />
-        </Styled.Logo>
+
+        {showLogo && (
+          <Styled.Logo>
+            <Logo />
+          </Styled.Logo>
+        )}
       </Styled.Popup>
     </Styled.Container>
   );

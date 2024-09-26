@@ -1,0 +1,26 @@
+import styled from 'styled-components';
+
+export const Container = styled.div`
+  display: grid;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  grid-template-rows: 150px 1fr 150px;
+`;
+
+export const Header = styled.div`
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-column-gap: 150px;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+`;
+export const Actions = styled.div`
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2fr 5fr;
+  grid-column-gap: 80px;
+`;
