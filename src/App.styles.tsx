@@ -71,6 +71,26 @@ export const GlobalStyles = createGlobalStyle`
     font-family: 'ChampionBantamweight';
   }
 
+  h1, h2 {
+    font-family: 'ChampionBantamweight';
+    text-align: center;
+    margin: 0;
+    text-shadow: 10px 10px 0px ${palette.primary.contrast};
+    letter-spacing: 5px;
+
+    em {
+      color: ${palette.secondary.main};
+    }
+  }
+
+  h1 {
+    font-size: 120px;
+  }
+
+  h2 {
+    font-size: 90px;
+  }
+
   p {
     font-family: Helvetica, sans-serif;
     text-transform: none;

@@ -1,5 +1,5 @@
 import * as Styled from './Main.styles';
-import { RefObject, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Webcam from 'react-webcam';
 import drawOnCanvas from '../utils/canvas';
 import { loadModel } from '../utils/tensorflowModel';
@@ -72,7 +72,7 @@ const Main = () => {
       const predictedEmotion = drawOnCanvas(
         state,
         context,
-        (webcamRef as RefObject<Webcam>)?.current?.video as CanvasImageSource,
+        webcamRef?.current?.video as CanvasImageSource,
         boundingBox,
         state.model
       );

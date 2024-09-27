@@ -32,7 +32,7 @@ const Layout: FC<ILayout> = ({ Icon, labelPrimary, actionPrimary, actionSecondar
         </ButtonIcon>
       </Styled.Header>
 
-      <div>{children}</div>
+      <Styled.Content>{children}</Styled.Content>
 
       <Styled.Actions>
         <div>

@@ -1,9 +1,8 @@
 import { createContext, useContext } from 'react';
-import Webcam from 'react-webcam';
 import { NormalizedRect } from '@mediapipe/face_detection';
 
 interface IFaceDetectionContext {
-  webcamRef: React.LegacyRef<Webcam>;
+  webcamRef: any;
   boundingBox: NormalizedRect[];
 }
 
