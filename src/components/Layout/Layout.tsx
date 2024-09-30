@@ -14,16 +14,17 @@ type ILayout = {
   labelPrimary: string;
   actionPrimary: () => void;
   actionSecondary: () => void;
+  hideHeader?: boolean;
 };
 
-const Layout: FC<ILayout> = ({ Icon, labelPrimary, actionPrimary, actionSecondary, children }) => {
+const Layout: FC<ILayout> = ({ Icon, labelPrimary, actionPrimary, actionSecondary, hideHeader = false, children }) => {
   const navigate = useNavigate();
   const [showPrivacy, setShowPrivacy] = useState<boolean>(false);
   const [exitConfirm, setExitConfirm] = useState<boolean>(false);
 
   return (
     <Styled.Container>
-      <Styled.Header>
+      <Styled.Header style={{ opacity: hideHeader ? 0 : 1 }}>
         <ButtonIcon type='tertiary' onClick={() => setShowPrivacy(true)}>
           <IconInfo />
         </ButtonIcon>
@@ -35,7 +36,7 @@ const Layout: FC<ILayout> = ({ Icon, labelPrimary, actionPrimary, actionSecondar
 
       <Styled.Content>{children}</Styled.Content>
 
-      <Styled.Actions>
+      <Styled.Actions style={{ opacity: hideHeader ? 0 : 1 }}>
         <div>
           <Button type='tertiary' label='<<<' onClick={actionSecondary} />
         </div>

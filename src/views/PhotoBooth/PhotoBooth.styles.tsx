@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import palette from '../../colors';
 import { webcamConstraints } from '../../config/camera';
 
@@ -63,4 +63,39 @@ export const CameraLoader = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
+`;
+
+export const Countdown = styled.div`
+  font-size: 300px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+`;
+
+export const CountdownItem = styled.div<{ selected: boolean }>`
+  margin: 0 40px;
+  -webkit-text-stroke: ${(props) =>
+    props.selected ? `10px ${palette.secondary.main}` : '10px white'}; /* width and color */
+  color: ${(props) => (props.selected ? palette.secondary.main : palette.primary.main)};
+
+  text-shadow: ${(props) => (props.selected ? `20px 20px 0px ${palette.primary.contrast}` : 'none')};
+`;
+
+const flashAnimation = keyframes`
+  0%   { opacity: 1; top: 0 }
+  90%   { opacity: 0; top: 0 }
+  100%   { top: 100% }
+`;
+
+export const CameraFlash = styled.div`
+  position: fixed;
+  top: 100%;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  background: white;
+  opacity: 0;
+  animation: ${flashAnimation} 1s linear;
+  animation-iteration-count: 1;
 `;
