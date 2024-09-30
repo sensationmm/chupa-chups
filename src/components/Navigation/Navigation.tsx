@@ -37,13 +37,13 @@ const Navigation = () => {
   return (
     <Styled.Container>
       <Styled.NavItems>
-        <Bubble paddingSmall>
+        <Bubble paddingsmall>
           <IconPhotoBooth onClick={() => navigate(links[1])} />
         </Bubble>
-        <Bubble paddingSmall>
+        <Bubble paddingsmall>
           <IconGames onClick={() => navigate(links[2])} />
         </Bubble>
-        <Bubble paddingSmall speech='left'>
+        <Bubble paddingsmall speech='left'>
           <IconFacts onClick={() => navigate(links[3])} />
         </Bubble>
       </Styled.NavItems>

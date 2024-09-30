@@ -4,18 +4,18 @@ import { IBubbleSpeech, IBubbleType } from './Bubble';
 
 export const Container = styled.div<{
   type: IBubbleType;
-  highlight: boolean;
-  paddingSmall: boolean;
-  centered: boolean;
+  highlighted: 'true' | 'false';
+  paddingsmall: 'true' | 'false';
+  centered: 'true' | 'false';
   align: IBubbleSpeech;
 }>`
   border-radius: 45px;
   justify-self: flex-end;
-  padding: ${(props) => (props.paddingSmall ? '20px' : '45px 40px 25px 40px')};
+  padding: ${(props) => (props.paddingsmall === 'true' ? '20px' : '45px 40px 25px 40px')};
   box-shadow: 10px 10px 0px ${palette.primary.contrast};
   color: ${(props) =>
     props.type === 'grey' ? palette.grey.dark : props.type === 'yellow' ? palette.primary.main : '#fff'};
-  text-align: ${(props) => (props.centered ? 'center' : props.align === 'right' ? 'right' : 'left')};
+  text-align: ${(props) => (props.centered === 'true' ? 'center' : props.align === 'right' ? 'right' : 'left')};
   background: ${(props) => {
     return `${
       props.type === 'grey'
@@ -24,7 +24,7 @@ export const Container = styled.div<{
         ? palette.secondary.main
         : palette.primary.main
     } ${
-      props.highlight
+      props.highlighted === 'true'
         ? `linear-gradient(180deg, ${
             props.type === 'grey'
               ? palette.grey.light
