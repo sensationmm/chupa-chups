@@ -5,6 +5,7 @@ import { useFaceDetectionContext } from '../../context/FaceDetectionContext';
 import Background1 from '../../assets/images/BG1.png';
 import Background2 from '../../assets/images/BG2.png';
 import Background3 from '../../assets/images/BG3.png';
+import { ReactComponent as Icon } from '../../assets/images/chupa-chups-icon.svg';
 import Loader from 'react-spinners/PuffLoader';
 
 import { SelfieSegmentation, Results } from '@mediapipe/selfie_segmentation';
@@ -123,18 +124,15 @@ const SelectBackground = () => {
           alt=''
         />
 
-        <video
-          autoPlay
-          ref={webcamRef}
-          width={$photoBoothWebcamContainer.current?.clientWidth}
-          height={$photoBoothWebcamContainer.current?.clientWidth}
-          style={{ position: 'absolute', top: 0, zIndex: 1, display: 'none' }}
-        />
-
         {cameraReady && (
-          <Styled.Tagline>
-            Having <em>fun</em> in <em>BCN</em>
-          </Styled.Tagline>
+          <>
+            <Styled.ChupaIcon>
+              <Icon />
+            </Styled.ChupaIcon>
+            <Styled.Tagline>
+              Having <em>fun</em> in <em>BCN</em>
+            </Styled.Tagline>
+          </>
         )}
       </Styled.Camera>
 

@@ -5,10 +5,6 @@ import { webcamConstraints } from '../../config/camera';
 export const Container = styled.div`
   position: relative;
   width: 100%;
-
-  video {
-    display: block;
-  }
 `;
 
 export const Camera = styled.div`
@@ -40,6 +36,13 @@ export const Option = styled.div<{ selected: boolean }>`
   img {
     width: 100%;
   }
+`;
+
+export const ChupaIcon = styled.div`
+  position: absolute;
+  z-index: 10;
+  top: -30px;
+  right: -60px;
 `;
 
 export const Tagline = styled.h2`
