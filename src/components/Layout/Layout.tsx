@@ -19,6 +19,7 @@ type ILayout = {
 const Layout: FC<ILayout> = ({ Icon, labelPrimary, actionPrimary, actionSecondary, children }) => {
   const navigate = useNavigate();
   const [showPrivacy, setShowPrivacy] = useState<boolean>(false);
+  const [exitConfirm, setExitConfirm] = useState<boolean>(false);
 
   return (
     <Styled.Container>
@@ -27,7 +28,7 @@ const Layout: FC<ILayout> = ({ Icon, labelPrimary, actionPrimary, actionSecondar
           <IconInfo />
         </ButtonIcon>
         <Icon />
-        <ButtonIcon type='tertiary' onClick={() => navigate('/main')}>
+        <ButtonIcon type='tertiary' onClick={() => setExitConfirm(true)}>
           <IconHome />
         </ButtonIcon>
       </Styled.Header>
@@ -56,6 +57,18 @@ const Layout: FC<ILayout> = ({ Icon, labelPrimary, actionPrimary, actionSecondar
           type='secondary'
         >
           <PrivacyPolicy />
+        </Popup>
+      )}
+
+      {exitConfirm && (
+        <Popup
+          title={<em>Exit?</em>}
+          actionPrimary={() => navigate('/main')}
+          actionSecondary={() => setExitConfirm(false)}
+        >
+          <p>
+            Do you want to return to the <strong>Home Screen?</strong>
+          </p>
         </Popup>
       )}
     </Styled.Container>

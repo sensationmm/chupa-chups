@@ -8,19 +8,19 @@ import Background3 from '../../assets/images/BG3.png';
 import Loader from 'react-spinners/PuffLoader';
 
 import { SelfieSegmentation, Results } from '@mediapipe/selfie_segmentation';
-import { Camera } from '@mediapipe/camera_utils';
 import palette from '../../colors';
+import { webcamConstraints } from '../../config/camera';
 
 const SelectBackground = () => {
   const { webcamRef } = useFaceDetectionContext();
-  const [cameraReady, setCameraReady] = useState<boolean>(false);
+  const [cameraReady, setCameraReady] = useState<boolean>(true);
 
   const canvasRef = useRef<HTMLCanvasElement>(null!);
-  const $photoBoothWebcamContainer = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null!);
 
   let ctx: CanvasRenderingContext2D = null!;
   let selfieSegmentation: SelfieSegmentation;
+  let sendSegmentationInterval: NodeJS.Timer;
 
   const [selectedBackground, setSelectedBackground] = useState<number>(2);
 
@@ -29,6 +29,11 @@ const SelectBackground = () => {
       setSelectedBackground(0);
       init();
     }
+
+    return () => {
+      clearInterval(sendSegmentationInterval);
+      selfieSegmentation.close();
+    };
   }, []);
 
   const backgrounds = [Background1, Background2, Background3];
@@ -45,8 +50,8 @@ const SelectBackground = () => {
 
       const constraints = {
         video: {
-          width: { max: $photoBoothWebcamContainer.current?.clientWidth },
-          height: { max: $photoBoothWebcamContainer.current?.clientWidth },
+          width: { max: webcamConstraints.width },
+          height: { max: webcamConstraints.height },
         },
       };
       navigator.mediaDevices.getUserMedia(constraints).then((stream) => {
@@ -61,19 +66,15 @@ const SelectBackground = () => {
       });
 
       selfieSegmentation.onResults(onResults);
-      // webcamRef.current.props.onUserMedia = async () => {
-      //   await selfieSegmentation.send({ image: webcamRef.current });
-      // };
-      // selfieSegmentation.send({ image: webcamRef.current });
 
-      const camera = new Camera(webcamRef.current, {
-        onFrame: async () => {
-          await selfieSegmentation.send({ image: webcamRef.current });
-        },
-        width: $photoBoothWebcamContainer.current?.clientWidth,
-        height: $photoBoothWebcamContainer.current?.clientWidth,
-      });
-      camera.start();
+      const sendToSegmentation = async () => {
+        if (webcamRef.current && webcamRef.current.video.readyState === 4) {
+          const video = webcamRef.current.video;
+          await selfieSegmentation.send({ image: video });
+        }
+      };
+
+      sendSegmentationInterval = setInterval(sendToSegmentation, 100);
     } catch (error) {
       console.log(error);
     }
@@ -81,35 +82,16 @@ const SelectBackground = () => {
 
   const onResults = (results: Results): void => {
     setCameraReady(true);
-    if (!ctx || !$photoBoothWebcamContainer?.current) return;
+    if (!ctx) return;
     ctx.save();
-    ctx.clearRect(0, 0, $photoBoothWebcamContainer.current.clientWidth, $photoBoothWebcamContainer.current.clientWidth);
-    ctx.drawImage(
-      results.segmentationMask,
-      0,
-      0,
-      $photoBoothWebcamContainer.current.clientWidth,
-      $photoBoothWebcamContainer.current.clientWidth
-    );
+    ctx.clearRect(0, 0, webcamConstraints.width, webcamConstraints.height);
+    ctx.drawImage(results.segmentationMask, 0, 0, webcamConstraints.width, webcamConstraints.height);
 
     // Only overwrite existing pixels.
     ctx.globalCompositeOperation = 'source-out';
-    ctx.drawImage(
-      imgRef.current,
-      0,
-      0,
-      $photoBoothWebcamContainer.current.clientWidth,
-      $photoBoothWebcamContainer.current.clientWidth
-    );
-    ctx.drawImage(
-      results.image,
-      0,
-      0,
-      $photoBoothWebcamContainer.current.clientWidth,
-      $photoBoothWebcamContainer.current.clientWidth
-    );
+    ctx.drawImage(imgRef.current, 0, 0, webcamConstraints.width, webcamConstraints.height);
+    ctx.drawImage(results.image, 0, 0, webcamConstraints.width, webcamConstraints.height);
     ctx.restore();
-    // props.setIsCanvasRendered(true);
   };
 
   return (
@@ -118,7 +100,7 @@ const SelectBackground = () => {
         Choose a <em>scene</em>
       </h1>
 
-      <Styled.Camera ref={$photoBoothWebcamContainer}>
+      <Styled.Camera>
         {!cameraReady && (
           <Styled.CameraLoader>
             <Loader color={palette.secondary.main} size={200} />
@@ -128,16 +110,16 @@ const SelectBackground = () => {
         <canvas
           style={{ position: 'relative', top: 0, zIndex: 8 }}
           ref={canvasRef}
-          width={$photoBoothWebcamContainer.current?.clientWidth}
-          height={$photoBoothWebcamContainer.current?.clientWidth}
+          width={webcamConstraints.width}
+          height={webcamConstraints.width}
         />
 
         <img
           style={{ position: 'absolute', top: 0, display: cameraReady ? 'block' : 'none', zIndex: 2 }}
           ref={imgRef}
           src={backgrounds[selectedBackground]}
-          width={$photoBoothWebcamContainer.current?.clientWidth}
-          height={$photoBoothWebcamContainer.current?.clientWidth}
+          width={webcamConstraints.width}
+          height={webcamConstraints.width}
           alt=''
         />
 
@@ -156,7 +138,7 @@ const SelectBackground = () => {
         )}
       </Styled.Camera>
 
-      <Styled.Options style={{ top: `${($photoBoothWebcamContainer.current?.clientWidth || 0) + 70}px` }}>
+      <Styled.Options style={{ top: `${(webcamConstraints.width || 0) + 70}px` }}>
         {backgrounds.map((bg, count) => (
           <Styled.Option
             key={`background-option-${count}`}

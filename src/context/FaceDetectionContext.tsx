@@ -11,7 +11,7 @@ const FaceDetectionContext = createContext<IFaceDetectionContext | undefined>(un
 export const useFaceDetectionContext = () => {
   const context = useContext(FaceDetectionContext);
   if (context === undefined) {
-    throw new Error('useFaceDetectionContext must be used within a FaceDetection');
+    throw new Error('useFaceDetectionContext must be used within a FaceDetectionProvider');
   }
   return context;
 };

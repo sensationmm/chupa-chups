@@ -1,6 +1,5 @@
 import * as Styled from './Main.styles';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import Webcam from 'react-webcam';
 import drawOnCanvas from '../utils/canvas';
 import { loadModel } from '../utils/tensorflowModel';
 import * as tf from '@tensorflow/tfjs';
@@ -15,6 +14,7 @@ import { ReactComponent as ChupaSurprise } from '../assets/images/emotions/surpr
 import ChupaBotFallback from '../components/ChupaBotFallback/ChupBotFallback';
 import Navigation from '../components/Navigation/Navigation';
 import { useFaceDetectionContext } from '../context/FaceDetectionContext';
+import { webcamConstraints } from '../config/camera';
 
 type stateType = { model: any; facingMode: string; isModelSet: boolean };
 
@@ -31,7 +31,6 @@ const _init_state = {
 const Main = () => {
   const { webcamRef, boundingBox } = useFaceDetectionContext();
 
-  const $webcamContainer = useRef<HTMLDivElement>(null);
   let canvasRef = useRef<HTMLCanvasElement>(null);
   const [emotion, setEmotion] = useState<IEmotion | undefined>('neutral');
   const originalLocation = useMemo<IEmojiLocation>(() => ({ x: '50%', y: '50%' }), []);
@@ -39,16 +38,10 @@ const Main = () => {
 
   const [state, setState]: [stateType, Function] = useState(_init_state);
 
-  const webcamConstraints = {
-    width: $webcamContainer.current?.clientWidth,
-    height: $webcamContainer.current?.clientHeight,
-    facingMode: 'user',
-  };
-
   const zoom = 1.2;
-  const aspectRatio = ($webcamContainer.current?.clientWidth || 0) / ($webcamContainer.current?.clientHeight || 0);
-  const canvasWidth = ($webcamContainer.current?.clientWidth || 0) * zoom;
-  const canvasHeight = ($webcamContainer.current?.clientHeight || 0) * (zoom * aspectRatio);
+  const aspectRatio = webcamConstraints.width / webcamConstraints.height;
+  const canvasWidth = webcamConstraints.width * zoom;
+  const canvasHeight = webcamConstraints.height * (zoom * aspectRatio);
 
   const convertLocation = (loc: number, type: 'x' | 'y') => {
     const adjustment = type === 'y' ? 90 : 100;
@@ -125,22 +118,13 @@ const Main = () => {
 
   return (
     <Styled.Container>
-      <Styled.ChupBot ref={$webcamContainer}>
+      <Styled.ChupBot>
         <Styled.ChupBotHead style={{ left: location.x, top: location.y }}>{getEmotion(emotion)}</Styled.ChupBotHead>
         <canvas
           ref={canvasRef}
           width={canvasWidth}
           height={canvasHeight}
           className='canvas'
-          style={{ display: 'none' }}
-        />
-        <Webcam
-          audio={false}
-          width={webcamConstraints.width}
-          height={webcamConstraints.height}
-          mirrored={true}
-          ref={webcamRef}
-          videoConstraints={webcamConstraints}
           style={{ display: 'none' }}
         />
       </Styled.ChupBot>

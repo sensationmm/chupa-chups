@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import palette from '../../colors';
+import { webcamConstraints } from '../../config/camera';
 
 export const Container = styled.div`
   position: relative;
@@ -12,8 +13,8 @@ export const Container = styled.div`
 
 export const Camera = styled.div`
   position: absolute;
-  width: 850px;
-  height: 850px;
+  width: ${webcamConstraints.width}px;
+  height: ${webcamConstraints.height}px;
   margin: 0 5%;
   display: block;
   border: 10px solid yellow;

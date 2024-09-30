@@ -1,4 +1,5 @@
 import * as Styled from './App.styles';
+import Camera from './components/Camera/Camera';
 import { FaceDetectionProvider } from './providers/FaceDetectionProvider';
 import { TimeoutProvider } from './providers/TimeoutProvider';
 import { Outlet } from 'react-router-dom';
@@ -10,6 +11,7 @@ function App() {
       <TimeoutProvider>
         <Styled.Wrapper>
           <FaceDetectionProvider>
+            <Camera />
             <Outlet />
           </FaceDetectionProvider>
         </Styled.Wrapper>
