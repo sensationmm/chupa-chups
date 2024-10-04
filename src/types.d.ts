@@ -4,3 +4,5 @@ declare module '*.woff';
 declare module '*.woff2';
 
 declare module 'ramda';
+
+declare module 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3';
