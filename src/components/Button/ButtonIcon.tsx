@@ -1,4 +1,5 @@
 import { FC, MouseEvent } from 'react';
+
 import * as Styled from './Button.styles';
 
 export type IButtonType = 'primary' | 'secondary' | 'tertiary';

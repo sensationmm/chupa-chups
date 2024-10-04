@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import Popup from '../components/Popup/Popup';
+
+import Popup from 'src/components/Popup/Popup';
 
 type ITimeoutProvider = {
   children: JSX.Element;
@@ -29,7 +30,7 @@ export function TimeoutProvider({ children }: ITimeoutProvider) {
       clearTimeout(idleRef.current);
 
       idleRef.current = setTimeout(() => {
-        // setShowIdleModal(true);
+        setShowIdleModal(true);
       }, 30000);
     };
 

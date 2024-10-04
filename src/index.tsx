@@ -1,40 +1,41 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+
 import App from './App';
 import reportWebVitals from './reportWebVitals';
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import Attractor from './views/Attractor';
-import Main from './views/Main';
-import Games from './views/Games';
 import Facts from './views/Facts';
+import Games from './views/Games';
+import Main from './views/Main';
 import PhotoBooth from './views/PhotoBooth/PhotoBooth';
 
 const router = createBrowserRouter([
   {
-    path: '/',
-    element: <App />,
     children: [
       {
-        path: '/',
         Component: Attractor,
+        path: '/',
       },
       {
-        path: '/main',
         Component: Main,
+        path: '/main',
       },
       {
-        path: '/photo-booth',
         Component: PhotoBooth,
+        path: '/photo-booth',
       },
       {
-        path: '/games',
         Component: Games,
+        path: '/games',
       },
       {
-        path: '/facts',
         Component: Facts,
+        path: '/facts',
       },
     ],
+    element: <App />,
+    path: '/',
   },
 ]);
 

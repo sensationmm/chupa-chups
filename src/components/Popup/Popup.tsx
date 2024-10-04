@@ -1,7 +1,10 @@
 import { FC } from 'react';
+
+import Button, { IButton } from 'src/components/Button/Button';
+
+import { ReactComponent as Logo } from 'src/assets/images/chupa-chups-logo.svg';
+
 import * as Styled from './Popup.styles';
-import Button, { IButton } from '../Button/Button';
-import { ReactComponent as Logo } from '../../assets/images/chupa-chups-logo.svg';
 
 export type IPopup = {
   title: string | JSX.Element;

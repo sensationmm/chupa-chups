@@ -33,7 +33,8 @@ const PrivacyPolicy = () => {
         by those who access the website, the addresses in notation URI (Uniform Resource Identifier) of the required
         resources, the time of the request, the method used to forward the request to the server, the size of the file
         received in reply, the digit code showing the state of the reply given by the server (good, error, etc…) and
-        other parameters connected with the operating system and the structure and conditions of the user's computer.
+        other parameters connected with the operating system and the structure and conditions of the user&apos;s
+        computer.
       </p>
       <p className='small'>
         This data is used only to get anonymous statistical information about the use of the website and to check its
@@ -78,7 +79,7 @@ const PrivacyPolicy = () => {
         you in a competition or to send you a sample). It may also be used by us to improve our products and websites,
         and to contact you regarding other products and services which may be of interest to you (including those we may
         offer jointly with other companies). We may also share it with or pass it to other companies in the Perfetti Van
-        Melle Group and third parties which directly support PVM's activities and website development.{' '}
+        Melle Group and third parties which directly support PVM&apos;s activities and website development.{' '}
       </p>
       <p className='small'>
         We may supplement the information that you provided us with other information we hold or that we receive from
@@ -102,7 +103,7 @@ const PrivacyPolicy = () => {
       <p className='small bold'>Sharing, communication and dissemination of data </p>
       <p className='small'>
         The data we collect may be transferred or communicated to other companies in the Perfetti Van Melle Group and
-        third parties which directly support PVM's activities and website development. At times, PVM retains third
+        third parties which directly support PVM&apos;s activities and website development. At times, PVM retains third
         parties to process and analyse the data. Apart from the said cases, data will not be disclosed nor given to
         anybody unless this is in compliance with contractual and legal obligations or users have given their consent.
       </p>
@@ -110,7 +111,7 @@ const PrivacyPolicy = () => {
         PVM and its third party data Processors will transfer and process your personal data taking the appropriate
         measures to maintain security of the personal.{' '}
       </p>
-      <p className='small bold'>Data subject's rights </p>
+      <p className='small bold'>Data subject&apos;s rights </p>
       <p className='small'>
         PVM informs the user that he/she has right to request access to and rectification or erasure of his/her personal
         data, or restriction or objection to processing, as well as the right to data portability or to withdraw the
@@ -124,7 +125,7 @@ const PrivacyPolicy = () => {
       </p>
       <p className='small bold'>Cookies </p>
       <p className='small'>
-        Cookies are text files placed on your computer's hard drive by a web page server. Perfetti Van Melle uses
+        Cookies are text files placed on your computer&apos;s hard drive by a web page server. Perfetti Van Melle uses
         cookies to make our Sites easier to use and better tailor the Site and our products to your interests and needs.
         Cookies may also be used to help speed up your future activities on our site. For example, a site can recognise
         that you have provided personal data and refrain from requesting the same information a second time.{' '}
@@ -158,7 +159,7 @@ const PrivacyPolicy = () => {
       <p className='small bold'>Pixel tags </p>
       <p className='small'>
         Some of the pages you visit may also collect information through the use of pixel tags (also called clear gifs)
-        that may be shared with third parties which directly support PVM's promotional activities and website
+        that may be shared with third parties which directly support PVM&apos;s promotional activities and website
         development. For example, website usage information about visitors to our websites may be shared with our third
         party advertising agency to better target Internet banner advertisements on PVM websites. The information
         collected through the use of these pixel tags is not, however, personally identifiable, although it could be

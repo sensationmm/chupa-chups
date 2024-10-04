@@ -1,5 +1,7 @@
 import styled from 'styled-components';
-import palette from '../../colors';
+
+import palette from 'src/colors';
+
 import { IButtonType } from './Button';
 
 export const Container = styled.button<{ type: IButtonType }>`
@@ -7,8 +9,8 @@ export const Container = styled.button<{ type: IButtonType }>`
     props.type === 'primary'
       ? palette.secondary.main
       : props.type === 'secondary'
-      ? palette.primary.main
-      : palette.grey.regular};
+        ? palette.primary.main
+        : palette.grey.regular};
   color: ${(props) =>
     props.type === 'primary' ? palette.primary.main : props.type === 'secondary' ? '#fff' : palette.grey.dark};
   box-shadow: 10px 10px 0px ${palette.primary.contrast};

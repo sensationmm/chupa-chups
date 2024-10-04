@@ -1,16 +1,19 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect, useRef, useState } from 'react';
-import * as Styled from './PhotoBooth.styles';
-import { useFaceDetectionContext } from '../../context/FaceDetectionContext';
-import Background1 from '../../assets/images/BG1.png';
-import Background2 from '../../assets/images/BG2.png';
-import Background3 from '../../assets/images/BG3.png';
-import { ReactComponent as Icon } from '../../assets/images/chupa-chups-icon.svg';
 import Loader from 'react-spinners/PuffLoader';
 
-import { SelfieSegmentation, Results } from '@mediapipe/selfie_segmentation';
-import palette from '../../colors';
-import { webcamConstraints } from '../../config/camera';
+import palette from 'src/colors';
+
+import { webcamConstraints } from 'src/config/camera';
+import { useFaceDetectionContext } from 'src/context/FaceDetectionContext';
+
+import Background1 from 'src/assets/images/BG1.png';
+import Background2 from 'src/assets/images/BG2.png';
+import Background3 from 'src/assets/images/BG3.png';
+import { ReactComponent as Icon } from 'src/assets/images/chupa-chups-icon.svg';
+
+import * as Styled from './PhotoBooth.styles';
+
+import { Results, SelfieSegmentation } from '@mediapipe/selfie_segmentation';
 
 const SelectBackground = () => {
   const { webcamRef } = useFaceDetectionContext();
@@ -51,8 +54,8 @@ const SelectBackground = () => {
 
       const constraints = {
         video: {
-          width: { max: webcamConstraints.width },
           height: { max: webcamConstraints.height },
+          width: { max: webcamConstraints.width },
         },
       };
       navigator.mediaDevices.getUserMedia(constraints).then((stream) => {
@@ -116,7 +119,7 @@ const SelectBackground = () => {
         />
 
         <img
-          style={{ position: 'absolute', top: 0, display: cameraReady ? 'block' : 'none', zIndex: 2 }}
+          style={{ display: cameraReady ? 'block' : 'none', position: 'absolute', top: 0, zIndex: 2 }}
           ref={imgRef}
           src={backgrounds[selectedBackground]}
           width={webcamConstraints.width}

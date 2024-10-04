@@ -1,20 +1,21 @@
-import { useRef, useState, useMemo, FC } from 'react';
-import { Stage as KonvaStage, Layer as KonvaLayer, Image as KonvaImage } from 'react-konva';
+import { FC, useMemo, useRef, useState } from 'react';
+import { Image as KonvaImage, Layer as KonvaLayer, Stage as KonvaStage } from 'react-konva';
 
-import config from '../../config/photo-booth.json';
+import palette from 'src/colors';
 
-import { genUuid } from '../../utils/genUuid';
-import Carousel from '../../components/Carousel/Carousel';
-import { webcamConstraints } from '../../config/camera';
+import { webcamConstraints } from 'src/config/camera';
+import config from 'src/config/photo-booth.json';
+import { genUuid } from 'src/utils/genUuid';
 
-import BadgeHola from '../../assets/images/badges/HOLA.png';
-import BadgeLollipop from '../../assets/images/badges/LOLLIPOP.png';
-import BadgeOK from '../../assets/images/badges/OK.png';
-import BadgeSparkles from '../../assets/images/badges/SPARKLES.png';
-import BadgeSpeechBubble from '../../assets/images/badges/SPEECH-BUBBLE.png';
-import BadgeThumbsUp from '../../assets/images/badges/THUMBS-UP.png';
-import BadgeWatermelon from '../../assets/images/badges/WATERMELON.png';
-import palette from '../../colors';
+import Carousel from 'src/components/Carousel/Carousel';
+
+import BadgeHola from 'src/assets/images/badges/HOLA.png';
+import BadgeLollipop from 'src/assets/images/badges/LOLLIPOP.png';
+import BadgeOK from 'src/assets/images/badges/OK.png';
+import BadgeSparkles from 'src/assets/images/badges/SPARKLES.png';
+import BadgeSpeechBubble from 'src/assets/images/badges/SPEECH-BUBBLE.png';
+import BadgeThumbsUp from 'src/assets/images/badges/THUMBS-UP.png';
+import BadgeWatermelon from 'src/assets/images/badges/WATERMELON.png';
 
 type IBadges = {
   pictureData: string;
@@ -103,7 +104,7 @@ const Badges: FC<IBadges> = ({ pictureData, saveCanvas, selectedBackground }): J
     frameCtx.drawImage(currentBackgroundElem, 50, 50, config.outputSize.width, config.outputSize.height);
     const layerChildren = stageRef.current.children[2].children;
 
-    if (!!layerChildren.length) {
+    if (layerChildren.length) {
       const promises = await layerChildren.map((child: any) => {
         return new Promise((resolve) => {
           const newStickerImage = new Image();

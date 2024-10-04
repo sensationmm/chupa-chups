@@ -1,5 +1,4 @@
 import styled, { createGlobalStyle } from 'styled-components';
-import palette from './colors';
 
 import ChampionBantamweightEot from './assets/fonts/ChampionHTF-Bantamweight.eot';
 import ChampionBantamweightSvg from './assets/fonts/ChampionHTF-Bantamweight.svg';
@@ -11,6 +10,7 @@ import ChampionHeavyweightSvg from './assets/fonts/ChampionHTF-Heavyweight.svg';
 import ChampionHeavyweightTtf from './assets/fonts/ChampionHTF-Heavyweight.ttf';
 import ChampionHeavyweightWoff from './assets/fonts/ChampionHTF-Heavyweight.woff';
 import ChampionHeavyweightWoff2 from './assets/fonts/ChampionHTF-Heavyweight.woff2';
+import palette from './colors';
 
 export const GlobalStyles = createGlobalStyle`
   @font-face {

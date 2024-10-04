@@ -1,8 +1,10 @@
-import { useNavigate } from 'react-router-dom';
-import Bubble from '../components/Bubble/Bubble';
-import * as Styled from './Attractor.styles';
-import Popup from '../components/Popup/Popup';
 import { MouseEvent, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+import Bubble from 'src/components/Bubble/Bubble';
+import Popup from 'src/components/Popup/Popup';
+
+import * as Styled from './Attractor.styles';
 
 const Attractor = () => {
   const navigate = useNavigate();

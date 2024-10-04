@@ -4,8 +4,8 @@ const loadModel = async (link: string, setState: Function, state: any) => {
   try {
     setState({
       ...state,
-      model: await tf.loadLayersModel(link),
       isModelSet: true,
+      model: await tf.loadLayersModel(link),
     });
   } catch (err) {
     console.log("couldn't load model : ", err);

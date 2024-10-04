@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
-import { ReactComponent as ChupaDisgust } from '../../assets/images/emotions/disgust.svg';
-import { ReactComponent as ChupaFear } from '../../assets/images/emotions/fear.svg';
-import { ReactComponent as ChupaSad } from '../../assets/images/emotions/sad.svg';
+
+import { ReactComponent as ChupaDisgust } from 'src/assets/images/emotions/disgust.svg';
+import { ReactComponent as ChupaFear } from 'src/assets/images/emotions/fear.svg';
+import { ReactComponent as ChupaSad } from 'src/assets/images/emotions/sad.svg';
+
 import * as Styled from './ChupBotFallback.styles';
 
 const ChupaBotFallback = () => {
   const [emoji, setEmoji] = useState<number>(0);
 
-  const emojis = [<ChupaDisgust />, <ChupaFear />, <ChupaSad />];
+  const emojis = [<ChupaDisgust key='emoji-disgust' />, <ChupaFear key='emoji-fear' />, <ChupaSad key='emoji-sad' />];
 
   useEffect(() => {
     const cycleInterval = setInterval(

@@ -1,12 +1,12 @@
 export const webcamConstraints = {
-  width: 850,
-  height: 850,
   facingMode: 'user',
+  height: 850,
+  width: 850,
 };
 
 export const userMediaConstraints = {
   video: {
-    width: { max: webcamConstraints.width },
     height: { max: webcamConstraints.height },
+    width: { max: webcamConstraints.width },
   },
 };

@@ -1,6 +1,7 @@
-import { useFaceDetectionContext } from '../../context/FaceDetectionContext';
 import Webcam from 'react-webcam';
-import { webcamConstraints } from '../../config/camera';
+
+import { webcamConstraints } from 'src/config/camera';
+import { useFaceDetectionContext } from 'src/context/FaceDetectionContext';
 
 const Camera = () => {
   const { webcamRef } = useFaceDetectionContext();

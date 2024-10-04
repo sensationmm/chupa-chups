@@ -1,4 +1,5 @@
 import { FC, useRef, useState } from 'react';
+
 import * as Styled from './Carousel.styles';
 
 type StickersCarousalProps = {
@@ -179,7 +180,7 @@ const Carousel: FC<StickersCarousalProps> = ({
                 className={`stickers-image-select ${selectedSticker === badge ? 'selected-badge' : ''}`}
                 key={badge}
                 src={badge}
-                onClick={(e) => onClickedSticker(badge)}
+                onClick={() => onClickedSticker(badge)}
                 alt=''
                 style={{ width: '200px' }}
               />

@@ -1,7 +1,9 @@
 import styled from 'styled-components';
-import palette from '../../colors';
 
-import { Container as Button } from '../Button/Button.styles';
+import palette from 'src/colors';
+
+import { Container as Button } from 'src/components/Button/Button.styles';
+
 import { IPopup } from './Popup';
 
 export const Container = styled.div`

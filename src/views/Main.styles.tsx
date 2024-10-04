@@ -1,5 +1,6 @@
 import styled, { keyframes } from 'styled-components';
-import { webcamConstraints } from '../config/camera';
+
+import { webcamConstraints } from 'src/config/camera';
 
 export const Container = styled.div`
   display: grid;
@@ -13,9 +14,9 @@ export const ChupBot = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden;
   width: ${webcamConstraints.width}px;
   height: ${webcamConstraints.height}px;
+  margin: auto;
 `;
 
 export const ChupBotHead = styled.div`

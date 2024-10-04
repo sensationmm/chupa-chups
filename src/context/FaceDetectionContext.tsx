@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react';
+
 import { NormalizedRect } from '@mediapipe/face_detection';
 
 interface IFaceDetectionContext {

@@ -10,14 +10,6 @@ const getEmotionNearToItsScore = (listOfEmotions: unknown[]) => (pred: unknown[]
 const getListOfEmotionsSorted = R.sortBy(R.prop(1));
 
 const magnifyResults = (listOfEmotions: string[]) =>
-  R.pipe(
-    getScoreInPercentage,
-    getEmotionNearToItsScore(listOfEmotions),
-    getListOfEmotionsSorted,
-    R.reverse,
-    R.nth(0)
-    // R.dropLast(1),
-    // R.join('')
-  );
+  R.pipe(getScoreInPercentage, getEmotionNearToItsScore(listOfEmotions), getListOfEmotionsSorted, R.reverse, R.nth(0));
 
 export default magnifyResults;

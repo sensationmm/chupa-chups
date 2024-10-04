@@ -1,20 +1,24 @@
-import * as Styled from './Main.styles';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import drawOnCanvas from '../utils/canvas';
-import { loadModel } from '../utils/tensorflowModel';
-import * as tf from '@tensorflow/tfjs';
 
-import { ReactComponent as ChupaAngry } from '../assets/images/emotions/angry.svg';
-import { ReactComponent as ChupaDisgust } from '../assets/images/emotions/disgust.svg';
-import { ReactComponent as ChupaFear } from '../assets/images/emotions/fear.svg';
-import { ReactComponent as ChupaHappy } from '../assets/images/emotions/happy.svg';
-import { ReactComponent as ChupaNeutral } from '../assets/images/emotions/neutral.svg';
-import { ReactComponent as ChupaSad } from '../assets/images/emotions/sad.svg';
-import { ReactComponent as ChupaSurprise } from '../assets/images/emotions/surprise.svg';
-import ChupaBotFallback from '../components/ChupaBotFallback/ChupBotFallback';
-import Navigation from '../components/Navigation/Navigation';
-import { useFaceDetectionContext } from '../context/FaceDetectionContext';
-import { webcamConstraints } from '../config/camera';
+import { webcamConstraints } from 'src/config/camera';
+import { useFaceDetectionContext } from 'src/context/FaceDetectionContext';
+import drawOnCanvas from 'src/utils/canvas';
+import { loadModel } from 'src/utils/tensorflowModel';
+
+import ChupaBotFallback from 'src/components/ChupaBotFallback/ChupBotFallback';
+import Navigation from 'src/components/Navigation/Navigation';
+
+import { ReactComponent as ChupaAngry } from 'src/assets/images/emotions/angry.svg';
+import { ReactComponent as ChupaDisgust } from 'src/assets/images/emotions/disgust.svg';
+import { ReactComponent as ChupaFear } from 'src/assets/images/emotions/fear.svg';
+import { ReactComponent as ChupaHappy } from 'src/assets/images/emotions/happy.svg';
+import { ReactComponent as ChupaNeutral } from 'src/assets/images/emotions/neutral.svg';
+import { ReactComponent as ChupaSad } from 'src/assets/images/emotions/sad.svg';
+import { ReactComponent as ChupaSurprise } from 'src/assets/images/emotions/surprise.svg';
+
+import * as Styled from './Main.styles';
+
+import * as tf from '@tensorflow/tfjs';
 
 type stateType = { model: any; facingMode: string; isModelSet: boolean };
 
@@ -23,15 +27,15 @@ type IEmotion = 'neutral' | 'angry' | 'happy' | 'sad' | 'fear' | 'disgust' | 'su
 type IEmojiLocation = { x: string; y: string };
 
 const _init_state = {
-  model: null,
-  isModelSet: false,
   facingMode: 'user',
+  isModelSet: false,
+  model: null,
 };
 
 const Main = () => {
   const { webcamRef, boundingBox } = useFaceDetectionContext();
 
-  let canvasRef = useRef<HTMLCanvasElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const [emotion, setEmotion] = useState<IEmotion | undefined>('neutral');
   const originalLocation = useMemo<IEmojiLocation>(() => ({ x: '50%', y: '50%' }), []);
   const [location, setLocation] = useState<IEmojiLocation>(originalLocation);

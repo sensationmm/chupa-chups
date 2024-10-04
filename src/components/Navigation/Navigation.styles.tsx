@@ -1,5 +1,6 @@
 import styled from 'styled-components';
-import { ReactComponent as HandIcon } from '../../assets/images/hand.svg';
+
+import { ReactComponent as HandIcon } from 'src/assets/images/hand.svg';
 
 export const Container = styled.div`
   display: grid;

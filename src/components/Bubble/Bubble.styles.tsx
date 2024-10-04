@@ -1,5 +1,7 @@
 import styled from 'styled-components';
-import palette from '../../colors';
+
+import palette from 'src/colors';
+
 import { IBubbleSpeech, IBubbleType } from './Bubble';
 
 export const Container = styled.div<{
@@ -21,16 +23,16 @@ export const Container = styled.div<{
       props.type === 'grey'
         ? palette.grey.regular
         : props.type === 'yellow'
-        ? palette.secondary.main
-        : palette.primary.main
+          ? palette.secondary.main
+          : palette.primary.main
     } ${
       props.highlighted === 'true'
         ? `linear-gradient(180deg, ${
             props.type === 'grey'
               ? palette.grey.light
               : props.type === 'yellow'
-              ? palette.secondary.light
-              : palette.primary.light
+                ? palette.secondary.light
+                : palette.primary.light
           } 0%, transparent 20%)`
         : ''
     }`;

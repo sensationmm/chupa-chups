@@ -1,12 +1,15 @@
 import { FC, FunctionComponent, SVGProps, useState } from 'react';
-import * as Styled from './Layout.styles';
-import { ReactComponent as IconHome } from '../../assets/images/icon-home.svg';
-import { ReactComponent as IconInfo } from '../../assets/images/icon-info.svg';
-import Button from '../Button/Button';
 import { useNavigate } from 'react-router-dom';
-import ButtonIcon from '../Button/ButtonIcon';
-import Popup from '../Popup/Popup';
-import PrivacyPolicy from '../PrivacyPolicy/PrivacyPolicy';
+
+import Button from 'src/components/Button/Button';
+import ButtonIcon from 'src/components/Button/ButtonIcon';
+import Popup from 'src/components/Popup/Popup';
+import PrivacyPolicy from 'src/components/PrivacyPolicy/PrivacyPolicy';
+
+import { ReactComponent as IconHome } from 'src/assets/images/icon-home.svg';
+import { ReactComponent as IconInfo } from 'src/assets/images/icon-info.svg';
+
+import * as Styled from './Layout.styles';
 
 type ILayout = {
   Icon: FunctionComponent<SVGProps<SVGSVGElement> & { title?: string | undefined }>;
@@ -38,10 +41,10 @@ const Layout: FC<ILayout> = ({ Icon, labelPrimary, actionPrimary, actionSecondar
 
       <Styled.Actions style={{ opacity: hideHeader ? 0 : 1 }}>
         <div>
-          <Button type='tertiary' label='<<<' onClick={!hideHeader ? actionSecondary : () => {}} />
+          <Button type='tertiary' label='<<<' onClick={!hideHeader ? actionSecondary : () => null} />
         </div>
         <div>
-          <Button type='primary' label={labelPrimary} onClick={!hideHeader ? actionPrimary : () => {}} />
+          <Button type='primary' label={labelPrimary} onClick={!hideHeader ? actionPrimary : () => null} />
         </div>
       </Styled.Actions>
 

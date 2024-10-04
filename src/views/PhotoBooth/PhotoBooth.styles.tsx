@@ -1,6 +1,8 @@
 import styled, { keyframes } from 'styled-components';
-import palette from '../../colors';
-import { webcamConstraints } from '../../config/camera';
+
+import palette from 'src/colors';
+
+import { webcamConstraints } from 'src/config/camera';
 
 export const Container = styled.div`
   position: relative;

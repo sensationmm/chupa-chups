@@ -1,7 +1,9 @@
-import { EMOTIONS, NO_MODEL } from '../config/emotionRecognizer';
-import * as tf from '@tensorflow/tfjs';
+import { EMOTIONS, NO_MODEL } from 'src/config/emotionRecognizer';
+
 import magnifyResults from './magnifyResults';
 import { treatImg } from './tensorflowImages';
+
+import * as tf from '@tensorflow/tfjs';
 
 const _predictTensor = (
   state: any,
@@ -15,7 +17,7 @@ const _predictTensor = (
   tfResizedImage: tf.Tensor<tf.Rank>
 ) => {
   if (state.isModelSet) {
-    let predict = Array.from(model.predict(tfResizedImage).dataSync());
+    const predict = Array.from(model.predict(tfResizedImage).dataSync());
     tfResizedImage.dispose();
     return magnifyResults(EMOTIONS)(predict);
   } else {

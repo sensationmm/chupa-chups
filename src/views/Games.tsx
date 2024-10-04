@@ -1,11 +1,12 @@
 import { useNavigate } from 'react-router-dom';
-import { ReactComponent as IconGames } from '../assets/images/icon-games.svg';
+
+import { ReactComponent as IconGames } from 'src/assets/images/icon-games.svg';
 
 const Games = () => {
   const navigate = useNavigate();
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+    <div style={{ alignItems: 'center', display: 'flex', flexDirection: 'column' }}>
       <br />
       <IconGames />
       <br />

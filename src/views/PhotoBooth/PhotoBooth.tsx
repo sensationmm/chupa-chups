@@ -1,28 +1,32 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ReactComponent as IconPhotoBooth } from '../../assets/images/icon-photobooth.svg';
-import Layout from '../../components/Layout/Layout';
-import PhotoBoothCover from '../../assets/images/photo-booth.png';
-import * as Styled from './PhotoBooth.styles';
-import { useFaceDetectionContext } from '../../context/FaceDetectionContext';
-import { Results, SelfieSegmentation } from '@mediapipe/selfie_segmentation';
-import { webcamConstraints } from '../../config/camera';
-import Loader from 'react-spinners/PuffLoader';
-import palette from '../../colors';
-import { ReactComponent as Icon } from '../../assets/images/chupa-chups-icon.svg';
-import Background1 from '../../assets/images/BG1.jpg';
-import Background2 from '../../assets/images/BG2.jpg';
-import Background3 from '../../assets/images/BG3.jpg';
-import Elephant from '../../assets/images/avatar-elephant.jpg';
-import Dinosaur from '../../assets/images/avatar-dinosaur.jpg';
-import Tiger from '../../assets/images/avatar-tiger.jpg';
-import { genUuid } from '../../utils/genUuid';
-// import NoseElephant from '../../assets/images/nose-elephant.png';
-import config from '../../config/photo-booth.json';
 import QRCode from 'react-qr-code';
-import { StepsEnum } from './steps';
+import { useNavigate } from 'react-router-dom';
+import Loader from 'react-spinners/PuffLoader';
+
+import palette from 'src/colors';
+
+import { webcamConstraints } from 'src/config/camera';
+import config from 'src/config/photo-booth.json';
+import { useFaceDetectionContext } from 'src/context/FaceDetectionContext';
+import { genUuid } from 'src/utils/genUuid';
+
+import Layout from 'src/components/Layout/Layout';
+
+import Dinosaur from 'src/assets/images/avatar-dinosaur.jpg';
+import Elephant from 'src/assets/images/avatar-elephant.jpg';
+import Tiger from 'src/assets/images/avatar-tiger.jpg';
+import Background1 from 'src/assets/images/BG1.jpg';
+import Background2 from 'src/assets/images/BG2.jpg';
+import Background3 from 'src/assets/images/BG3.jpg';
+import { ReactComponent as Icon } from 'src/assets/images/chupa-chups-icon.svg';
+import { ReactComponent as IconPhotoBooth } from 'src/assets/images/icon-photobooth.svg';
+import PhotoBoothCover from 'src/assets/images/photo-booth.png';
+
 import Badges from './Badges';
+import * as Styled from './PhotoBooth.styles';
+import { StepsEnum } from './steps';
+
+import { Results, SelfieSegmentation } from '@mediapipe/selfie_segmentation';
 
 const PhotoBooth = () => {
   const navigate = useNavigate();
@@ -82,16 +86,16 @@ const PhotoBooth = () => {
 
   const titles = [
     '',
-    <h1>
+    <h1 key='title-1'>
       Choose a <em>scene</em>
     </h1>,
-    <h1>
+    <h1 key='title-2'>
       Pick a <em>face</em>
     </h1>,
-    <h1>
+    <h1 key='title-3'>
       Strike a <em>pose</em>
     </h1>,
-    <h1>
+    <h1 key='title-4'>
       Add <em>badges</em>
     </h1>,
     '',
@@ -123,8 +127,8 @@ const PhotoBooth = () => {
 
       const constraints = {
         video: {
-          width: { max: webcamConstraints.width },
           height: { max: webcamConstraints.height },
+          width: { max: webcamConstraints.width },
         },
       };
       navigator.mediaDevices.getUserMedia(constraints).then((stream) => {
@@ -179,17 +183,17 @@ const PhotoBooth = () => {
     setUrl(config.s3BucketUrl + uuid + '.png');
 
     fetch(config.uploadUrl, {
-      method: 'POST',
+      body: JSON.stringify({
+        bucketName: 'chupa-chups-selfie-experience-images',
+        format: 'png',
+        imageBase64: finalSelfieData,
+        uuid,
+      }),
       cache: 'no-cache',
       headers: {
         Accept: 'application/json',
       },
-      body: JSON.stringify({
-        imageBase64: finalSelfieData,
-        uuid,
-        format: 'png',
-        bucketName: 'chupa-chups-selfie-experience-images',
-      }),
+      method: 'POST',
     })
       .then((response) => {
         setPictureReady(true);
@@ -255,9 +259,9 @@ const PhotoBooth = () => {
 
                 <img
                   style={{
+                    display: cameraReady || pictureCaptured ? 'block' : 'none',
                     position: 'absolute',
                     top: 0,
-                    display: cameraReady || pictureCaptured ? 'block' : 'none',
                     zIndex: 2,
                   }}
                   ref={imgRef}
@@ -280,7 +284,7 @@ const PhotoBooth = () => {
             {stepNum === StepsEnum.DOWNLOAD && (
               <img
                 src={finalSelfieData}
-                style={{ position: 'absolute', top: '-50px', left: '-50px' }}
+                style={{ left: '-50px', position: 'absolute', top: '-50px' }}
                 alt='Having Fun in BCN'
               />
             )}

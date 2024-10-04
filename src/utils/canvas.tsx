@@ -1,5 +1,7 @@
+import { EMOTION_PANEL_BG_COLOR, EMOTION_PANEL_COLOR, SIZE_EMOTION_PANEL } from 'src/config/canvas';
+
 import { predict } from './tensorflowPredictions';
-import { EMOTION_PANEL_BG_COLOR, EMOTION_PANEL_COLOR, SIZE_EMOTION_PANEL } from '../config/canvas';
+
 import { NormalizedRect } from '@mediapipe/face_detection';
 
 const _getFace = (context: CanvasRenderingContext2D, boundingBox: NormalizedRect) => {
@@ -13,7 +15,7 @@ const _getRectDim = (boundingBox: NormalizedRect, context: CanvasRenderingContex
   const x = boundingBox.xCenter * context.canvas.width;
   const y = boundingBox.yCenter * context.canvas.height - SIZE_EMOTION_PANEL;
   const width = boundingBox.width * context.canvas.width;
-  return { x, y, width };
+  return { width, x, y };
 };
 
 const _drawPanel = (context: CanvasRenderingContext2D, boundingBox: NormalizedRect) => {
@@ -63,7 +65,7 @@ const drawOnCanvas = (
 ) => {
   _clearCanvas(context);
   _drawImage(video, context);
-  for (let bb of boundingBox) {
+  for (const bb of boundingBox) {
     // recuperation of all values into boundingBox (coordinate of face)
     // _drawRect(context, bb);
     // recuperation of face only if boundingBox has valuable coordinates
