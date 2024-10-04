@@ -14,9 +14,9 @@ import { ReactComponent as Icon } from '../../assets/images/chupa-chups-icon.svg
 import Background1 from '../../assets/images/BG1.jpg';
 import Background2 from '../../assets/images/BG2.jpg';
 import Background3 from '../../assets/images/BG3.jpg';
-import Elephant from '../../assets/images/filter-elephant.png';
-import Dinosaur from '../../assets/images/filter-dinosaur.png';
-import Tiger from '../../assets/images/filter-tiger.png';
+import Elephant from '../../assets/images/avatar-elephant.jpg';
+import Dinosaur from '../../assets/images/avatar-dinosaur.jpg';
+import Tiger from '../../assets/images/avatar-tiger.jpg';
 import { genUuid } from '../../utils/genUuid';
 // import NoseElephant from '../../assets/images/nose-elephant.png';
 import config from '../../config/photo-booth.json';
@@ -61,6 +61,25 @@ const PhotoBooth = () => {
     };
   }, [stepNum]);
 
+  useEffect(() => {
+    if (takePictureCountdown === 0) {
+      clearInterval(sendSegmentationInterval);
+      clearInterval(takePictureInterval);
+      selfieSegmentation?.close();
+      setCameraReady(false);
+      setPictureCaptured(true);
+
+      if (stepNum !== StepsEnum.SELECT_BADGES && stepNum !== StepsEnum.DOWNLOAD) {
+        setPictureData(canvasRef?.current.toDataURL());
+        setStepNum(StepsEnum.SELECT_BADGES);
+      }
+    }
+  }, [takePictureCountdown]);
+
+  useEffect(() => {
+    stepNum === StepsEnum.PHOTO_CAPTURE && takePicture();
+  }, [stepNum]);
+
   const titles = [
     '',
     <h1>
@@ -85,28 +104,12 @@ const PhotoBooth = () => {
   //   { nose: undefined, earLeft: undefined, earRight: undefined },
   //   { nose: undefined, earLeft: undefined, earRight: undefined },
   // ];
-
-  useEffect(() => {
-    if (takePictureCountdown === 0) {
-      clearInterval(sendSegmentationInterval);
-      clearInterval(takePictureInterval);
-      selfieSegmentation?.close();
-      setCameraReady(false);
-      setPictureCaptured(true);
-    }
-  }, [takePictureCountdown]);
-
-  useEffect(() => {
-    stepNum === StepsEnum.PHOTO_CAPTURE && takePicture();
-  }, [stepNum]);
-
-  useEffect(() => {
-    if (takePictureCountdown === 0 && stepNum !== StepsEnum.SELECT_BADGES && stepNum !== StepsEnum.DOWNLOAD) {
-      clearInterval(takePictureInterval);
-      setPictureData(canvasRef?.current.toDataURL());
-      setStepNum(StepsEnum.SELECT_BADGES);
-    }
-  }, [takePictureCountdown]);
+  const stepOptions = [
+    {},
+    { options: backgrounds, selected: selectedBackground, setSelected: setSelectedBackground },
+    { options: filters, selected: selectedFilter, setSelected: setSelectedFilter },
+    {},
+  ];
 
   const init = (): void => {
     try {
@@ -163,13 +166,6 @@ const PhotoBooth = () => {
     ctx.drawImage(results.image, 0, 0, webcamConstraints.width, webcamConstraints.height);
     ctx.restore();
   };
-
-  const stepOptions = [
-    {},
-    { options: backgrounds, selected: selectedBackground, setSelected: setSelectedBackground },
-    { options: filters, selected: selectedFilter, setSelected: setSelectedFilter },
-    {},
-  ];
 
   const takePicture = () => {
     takePictureInterval = setInterval(
@@ -305,11 +301,11 @@ const PhotoBooth = () => {
             {[StepsEnum.SELECT_SCENE, StepsEnum.SELECT_FILTER].includes(stepNum) &&
               stepOptions[stepNum]?.options?.map((bg, count) => (
                 <Styled.Option
-                  key={`background-option-${count}`}
+                  key={`${stepNum === StepsEnum.SELECT_SCENE ? 'background' : 'filter'}-option-${count}`}
                   selected={stepOptions[stepNum].selected === count}
                   onClick={() => stepOptions[stepNum].setSelected?.(count)}
                 >
-                  <img src={bg} alt={`Background ${count + 1}`} />
+                  <img src={bg} alt={`${stepNum === StepsEnum.SELECT_SCENE ? 'Background' : 'Filter'} ${count + 1}`} />
                 </Styled.Option>
               ))}
           </Styled.Options>
