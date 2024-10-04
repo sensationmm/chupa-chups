@@ -7,6 +7,13 @@ export const Container = styled.div`
   width: 100%;
 `;
 
+export const Intro = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+`;
+
 export const Camera = styled.div`
   position: absolute;
   width: ${webcamConstraints.width}px;
@@ -36,6 +43,12 @@ export const Option = styled.div<{ selected: boolean }>`
   img {
     width: 100%;
   }
+`;
+
+export const Stickers = styled.div`
+  display: flex;
+  left: 0;
+  width: 100%;
 `;
 
 export const ChupaIcon = styled.div`
@@ -98,4 +111,64 @@ export const CameraFlash = styled.div`
   opacity: 0;
   animation: ${flashAnimation} 1s linear;
   animation-iteration-count: 1;
+`;
+
+export const LoadingQRCode = styled.div`
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding-top: 50px;
+`;
+
+export const QRCodeContainer = styled.div`
+  background: ${palette.grey.dark};
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+`;
+
+export const QRCodeInnerContainer = styled.div`
+  background: white;
+  padding: 10px 10px 0 10px;
+  border-radius: 5px;
+  margin-top: 10px;
+`;
+
+export const ShowQRCode = styled.div`
+  display: flex;
+  align-self: center;
+  justify-items: flex-start;
+  align-items: center;
+  padding-top: 50px;
+  margin: 0 120px;
+
+  h2 {
+    display: inline;
+    text-align: left;
+    padding-left: 50px;
+    font-size: 90px;
+  }
+`;
+
+export const Mask = styled.div`
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+
+export const MaskInner = styled.div`
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: ${palette.primary.contrast};
+  opacity: 0.7;
 `;

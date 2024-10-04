@@ -38,10 +38,10 @@ const Layout: FC<ILayout> = ({ Icon, labelPrimary, actionPrimary, actionSecondar
 
       <Styled.Actions style={{ opacity: hideHeader ? 0 : 1 }}>
         <div>
-          <Button type='tertiary' label='<<<' onClick={actionSecondary} />
+          <Button type='tertiary' label='<<<' onClick={!hideHeader ? actionSecondary : () => {}} />
         </div>
         <div>
-          <Button type='primary' label={labelPrimary} onClick={actionPrimary} />
+          <Button type='primary' label={labelPrimary} onClick={!hideHeader ? actionPrimary : () => {}} />
         </div>
       </Styled.Actions>
 

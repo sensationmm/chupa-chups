@@ -26,6 +26,7 @@ export const Content = styled.div`
   position: relative;
   display: block;
   align-self: flex-start;
+  height: 100%;
 `;
 
 export const Actions = styled.div`

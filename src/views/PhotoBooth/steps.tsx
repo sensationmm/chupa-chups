@@ -1,0 +1,8 @@
+export enum StepsEnum {
+  START,
+  SELECT_SCENE,
+  SELECT_FILTER,
+  PHOTO_CAPTURE,
+  SELECT_BADGES,
+  DOWNLOAD,
+}

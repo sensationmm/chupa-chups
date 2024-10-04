@@ -11,7 +11,7 @@ function App() {
       <TimeoutProvider>
         <Styled.Wrapper>
           <FaceDetectionProvider>
-            <Camera />
+            <Camera /> {/* TODO: load this only on required photobooth pages */}
             <Outlet />
           </FaceDetectionProvider>
         </Styled.Wrapper>
