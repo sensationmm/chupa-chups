@@ -1,22 +1,74 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import GamesConfig from 'src/config/games.json';
+
+import Button from 'src/components/Button/Button';
+import Layout from 'src/components/Layout/Layout';
+import QRCode from 'src/components/QRCode/QRCode';
+
+import GameCards from 'src/assets/images/game-cards.jpg';
+import GamePacman from 'src/assets/images/game-pacman.jpg';
 import { ReactComponent as IconGames } from 'src/assets/images/icon-games.svg';
 
+import * as Styled from './Games.styles';
+
+enum GameType {
+  MEMORY_CARDS = 'MEMORY_CARDS',
+  PACMAN = 'PACMAN',
+}
 const Games = () => {
   const navigate = useNavigate();
 
+  const [showGame, setShowGame] = useState<GameType>(null!);
+
+  const isGameScreen = showGame !== null;
+
   return (
-    <div style={{ alignItems: 'center', display: 'flex', flexDirection: 'column' }}>
-      <br />
-      <IconGames />
-      <br />
-      Coming Soon
-      <br />
-      <br />
-      <div style={{ cursor: 'pointer', fontSize: '30px' }} onClick={() => navigate('/main')}>
-        &lt; &nbsp;&nbsp;Back to Main
-      </div>
-    </div>
+    <Layout
+      Icon={IconGames}
+      actionSecondary={() => (isGameScreen ? setShowGame(null!) : navigate('/main'))}
+      actionPrimaryOverride={
+        isGameScreen ? (
+          <Styled.ShowQRCode>
+            <QRCode url={GamesConfig[showGame]} size={100} />
+            <h2>
+              To play on <em>mobile</em>
+            </h2>
+          </Styled.ShowQRCode>
+        ) : undefined
+      }
+    >
+      {!isGameScreen ? (
+        <Styled.Container>
+          <Styled.Game>
+            <img src={GameCards} />
+
+            <Styled.QRCode>
+              <QRCode url={GamesConfig.MEMORY_CARDS} size={100} />
+            </Styled.QRCode>
+
+            <Styled.CTA>
+              <Button label='Play' onClick={() => setShowGame(GameType.MEMORY_CARDS)} />
+            </Styled.CTA>
+          </Styled.Game>
+
+          <Styled.Game>
+            <img src={GamePacman} />
+
+            <Styled.QRCode>
+              <QRCode url={GamesConfig.PACMAN} size={100} />
+            </Styled.QRCode>
+
+            <Styled.CTA>
+              <Button label='Play' onClick={() => setShowGame(GameType.PACMAN)} />
+            </Styled.CTA>
+          </Styled.Game>
+        </Styled.Container>
+      ) : (
+        <Styled.PlayGame src={GamesConfig[showGame]} />
+      )}
+    </Layout>
   );
 };
 

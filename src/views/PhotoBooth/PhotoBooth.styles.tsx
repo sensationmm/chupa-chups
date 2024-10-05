@@ -122,23 +122,6 @@ export const LoadingQRCode = styled.div`
   padding-top: 50px;
 `;
 
-export const QRCodeContainer = styled.div`
-  background: ${palette.grey.dark};
-  padding: 10px;
-  border-radius: 10px;
-  font-size: 20px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-`;
-
-export const QRCodeInnerContainer = styled.div`
-  background: white;
-  padding: 10px 10px 0 10px;
-  border-radius: 5px;
-  margin-top: 10px;
-`;
-
 export const ShowQRCode = styled.div`
   display: flex;
   align-self: center;

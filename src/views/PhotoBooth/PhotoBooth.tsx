@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { FaceLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3";
-import QRCode from 'react-qr-code';
+import { FaceLandmarker, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3';
 import { useNavigate } from 'react-router-dom';
 import Loader from 'react-spinners/PuffLoader';
 
@@ -12,6 +11,7 @@ import { useFaceDetectionContext } from 'src/context/FaceDetectionContext';
 import { genUuid } from 'src/utils/genUuid';
 
 import Layout from 'src/components/Layout/Layout';
+import QRCode from 'src/components/QRCode/QRCode';
 
 import Dinosaur from 'src/assets/images/avatar-dinosaur.jpg';
 import Elephant from 'src/assets/images/avatar-elephant.jpg';
@@ -48,31 +48,33 @@ const PhotoBooth = () => {
   const [selectedFilter, setSelectedFilter] = useState<number>(0);
   const [faceLandmarker, setFaceLandmarker] = useState<any>(null!);
 
-  
   const [pictureData, setPictureData] = useState<string>('');
   const [finalSelfieData, setFinalSelfieData] = useState<string>('');
   const [pictureCaptured, setPictureCaptured] = useState<boolean>(false);
   const [pictureReady, setPictureReady] = useState<boolean>(false);
-  
+
   const { webcamRef } = useFaceDetectionContext();
 
   let ctx: CanvasRenderingContext2D = null!;
   let selfieSegmentation: SelfieSegmentation;
   let sendSegmentationInterval: NodeJS.Timer;
   let takePictureInterval: NodeJS.Timer;
-  let faceLandmarks:any;
+  let faceLandmarks: any;
 
-  const facemapPoints = useMemo(() => ({
-    earLeft: 332,
-    earRight: 103,
-    head: 10,
-    jaw: 14,
-    snout: 6,
-  }), []);
+  const facemapPoints = useMemo(
+    () => ({
+      earLeft: 332,
+      earRight: 103,
+      head: 10,
+      jaw: 14,
+      snout: 6,
+    }),
+    []
+  );
 
   useEffect(() => {
     !faceLandmarker && createFaceLandmarker();
-  }, [])
+  }, []);
 
   useEffect(() => {
     if (webcamRef?.current && stepNum > 0 && stepNum < 4 && faceLandmarker) {
@@ -141,14 +143,13 @@ const PhotoBooth = () => {
     {},
   ];
 
-
   const createFaceLandmarker = async () => {
     const filesetResolver = await FilesetResolver.forVisionTasks(
-      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/wasm"
+      'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/wasm'
     );
     const result = await FaceLandmarker.createFromOptions(filesetResolver, {
       baseOptions: {
-        delegate: "GPU",
+        delegate: 'GPU',
         modelAssetPath: `https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task`,
       },
       numFaces: 1,
@@ -193,7 +194,7 @@ const PhotoBooth = () => {
           const video = webcamRef.current.video;
           await selfieSegmentation.send({ image: video });
 
-          if([StepsEnum.SELECT_FILTER, StepsEnum.PHOTO_CAPTURE].includes(stepNum )) {
+          if ([StepsEnum.SELECT_FILTER, StepsEnum.PHOTO_CAPTURE].includes(stepNum)) {
             faceLandmarks = await facelandmarker?.detectForVideo(video, performance.now());
             drawFacialFilters(faceLandmarks);
           }
@@ -201,7 +202,6 @@ const PhotoBooth = () => {
       };
 
       sendSegmentationInterval = setInterval(sendToSegmentation, 100);
-      
     } catch (error) {
       console.log(error);
     }
@@ -221,70 +221,70 @@ const PhotoBooth = () => {
     ctx.restore();
   };
 
-  const drawEarLeft = (landmark: any,zoom: number, ) => {
+  const drawEarLeft = (landmark: any, zoom: number) => {
     const imgDim = {
       height: 75,
       width: 90,
-    }
-    const snout = document.getElementById("EarLeftDinosaur") as CanvasImageSource;
+    };
+    const snout = document.getElementById('EarLeftDinosaur') as CanvasImageSource;
 
-    const offsetX = webcamConstraints.width - ((imgDim.width / 2)*zoom);
-    const posX = offsetX - (landmark?.x * webcamConstraints.width + (30*zoom));
+    const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
+    const posX = offsetX - (landmark?.x * webcamConstraints.width + 30 * zoom);
     const posY = landmark?.y * webcamConstraints.height;
-    ctx.drawImage(snout, posX, posY, imgDim.width*zoom, imgDim.height*zoom)
-  }
+    ctx.drawImage(snout, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
+  };
 
-  const drawEarRight = (landmark: any,zoom: number, ) => {
+  const drawEarRight = (landmark: any, zoom: number) => {
     const imgDim = {
       height: 75,
       width: 90,
-    }
-    const snout = document.getElementById("EarRightDinosaur") as CanvasImageSource;
+    };
+    const snout = document.getElementById('EarRightDinosaur') as CanvasImageSource;
 
-    const offsetX = webcamConstraints.width - ((imgDim.width / 2)*zoom);
-    const posX = offsetX - (landmark?.x * webcamConstraints.width) + (30*zoom);
+    const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
+    const posX = offsetX - landmark?.x * webcamConstraints.width + 30 * zoom;
     const posY = landmark?.y * webcamConstraints.height;
-    ctx.drawImage(snout, posX, posY, imgDim.width*zoom, imgDim.height*zoom)
-  }
+    ctx.drawImage(snout, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
+  };
 
-  const drawSnout = (landmark: any,zoom: number, ) => {
+  const drawSnout = (landmark: any, zoom: number) => {
     const imgDim = {
       height: 215,
       width: 197,
-    }
-    const snout = document.getElementById("SnoutDinosaur") as CanvasImageSource;
+    };
+    const snout = document.getElementById('SnoutDinosaur') as CanvasImageSource;
 
-    const offsetX = webcamConstraints.width - ((imgDim.width / 2)*zoom);
-    const posX = offsetX - (landmark?.x * webcamConstraints.width);
+    const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
+    const posX = offsetX - landmark?.x * webcamConstraints.width;
     const posY = landmark?.y * webcamConstraints.height;
-    ctx.drawImage(snout, posX, posY, imgDim.width*zoom, imgDim.height*zoom)
-  }
+    ctx.drawImage(snout, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
+  };
 
-  const drawJaw = (landmark: any,zoom: number, ) => {
+  const drawJaw = (landmark: any, zoom: number) => {
     const imgDim = {
       height: 35,
       width: 152,
-    }
-    const jaw = document.getElementById("JawDinosaur") as CanvasImageSource;
+    };
+    const jaw = document.getElementById('JawDinosaur') as CanvasImageSource;
 
-    const offsetX = webcamConstraints.width - ((imgDim.width / 2)*zoom);
-    const posX = offsetX - (landmark?.x * webcamConstraints.width);
+    const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
+    const posX = offsetX - landmark?.x * webcamConstraints.width;
     const posY = landmark?.y * webcamConstraints.height;
-    ctx.drawImage(jaw, posX, posY, imgDim.width*zoom, imgDim.height*zoom)
-  }
+    ctx.drawImage(jaw, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
+  };
 
-  const drawHead = (landmark: any,zoom: number, ) => {
+  const drawHead = (landmark: any, zoom: number) => {
     const imgDim = {
       height: 418,
       width: 540,
-    }
-    const jaw = document.getElementById("HeadDinosaur") as CanvasImageSource;
+    };
+    const jaw = document.getElementById('HeadDinosaur') as CanvasImageSource;
 
-    const offsetX = webcamConstraints.width - ((imgDim.width / 2)*zoom);
-    const posX = offsetX - (landmark?.x * webcamConstraints.width);
-    const posY = landmark?.y * webcamConstraints.height - (200*zoom);
-    ctx.drawImage(jaw, posX, posY, imgDim.width*zoom, imgDim.height*zoom)
-  }
+    const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
+    const posX = offsetX - landmark?.x * webcamConstraints.width;
+    const posY = landmark?.y * webcamConstraints.height - 200 * zoom;
+    ctx.drawImage(jaw, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
+  };
 
   const drawFacialFilters = (landmarks: any) => {
     if (!ctx || !landmarks) return;
@@ -294,7 +294,7 @@ const PhotoBooth = () => {
     drawSnout(landmarks.faceLandmarks?.[0]?.[facemapPoints.snout], zoom);
     drawEarLeft(landmarks.faceLandmarks?.[0]?.[facemapPoints.earLeft], zoom);
     drawEarRight(landmarks.faceLandmarks?.[0]?.[facemapPoints.earRight], zoom);
-  }
+  };
 
   const takePicture = () => {
     takePictureInterval = setInterval(
@@ -457,12 +457,7 @@ const PhotoBooth = () => {
 
           {stepNum === StepsEnum.DOWNLOAD && pictureReady && (
             <Styled.ShowQRCode style={{ top: `${(webcamConstraints.width || 0) + 220}px` }}>
-              <Styled.QRCodeContainer>
-                Scan Me
-                <Styled.QRCodeInnerContainer>
-                  <QRCode id='qr-code' size={150} value={url} viewBox={`0 0 150 150`} />
-                </Styled.QRCodeInnerContainer>
-              </Styled.QRCodeContainer>
+              <QRCode url={url} />
               <h2>
                 To download your <em>selfie</em>
               </h2>
@@ -470,11 +465,11 @@ const PhotoBooth = () => {
           )}
         </Styled.Container>
       )}
-      <img src={SnoutDinosaur} id={'SnoutDinosaur'} style={{opacity:0}} />
-      <img src={JawDinosaur} id="JawDinosaur" style={{opacity:0}} />
-      <img src={EarLeftDinosaur} id="EarLeftDinosaur" style={{opacity:0}} />
-      <img src={EarRightDinosaur} id="EarRightDinosaur" style={{opacity:0}} />
-      <img src={HeadDinosaur} id="HeadDinosaur" style={{opacity:0}} />
+      <img src={SnoutDinosaur} id={'SnoutDinosaur'} style={{ opacity: 0 }} />
+      <img src={JawDinosaur} id='JawDinosaur' style={{ opacity: 0 }} />
+      <img src={EarLeftDinosaur} id='EarLeftDinosaur' style={{ opacity: 0 }} />
+      <img src={EarRightDinosaur} id='EarRightDinosaur' style={{ opacity: 0 }} />
+      <img src={HeadDinosaur} id='HeadDinosaur' style={{ opacity: 0 }} />
     </Layout>
   );
 };

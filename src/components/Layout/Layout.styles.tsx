@@ -34,4 +34,8 @@ export const Actions = styled.div`
   display: grid;
   grid-template-columns: 2fr 5fr;
   grid-column-gap: 80px;
+
+  div:nth-of-type(n + 1) {
+    justify-items: flex-end;
+  }
 `;

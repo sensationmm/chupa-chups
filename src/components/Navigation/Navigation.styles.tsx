@@ -9,11 +9,15 @@ export const Container = styled.div`
 `;
 
 export const IntroPanel = styled.div`
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-row-gap: 50px;
 `;
 
 export const NavItems = styled.div`
+  position: relative;
+  z-index: 2;
   position: relative;
 
   > div {

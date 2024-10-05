@@ -14,13 +14,22 @@ import * as Styled from './Layout.styles';
 type ILayout = {
   Icon: FunctionComponent<SVGProps<SVGSVGElement> & { title?: string | undefined }>;
   children: any;
-  labelPrimary: string;
-  actionPrimary: () => void;
-  actionSecondary: () => void;
+  labelPrimary?: string;
+  actionPrimary?: () => void;
+  actionSecondary?: () => void;
   hideHeader?: boolean;
+  actionPrimaryOverride?: JSX.Element;
 };
 
-const Layout: FC<ILayout> = ({ Icon, labelPrimary, actionPrimary, actionSecondary, hideHeader = false, children }) => {
+const Layout: FC<ILayout> = ({
+  Icon,
+  labelPrimary = 'Next',
+  actionPrimary,
+  actionSecondary,
+  hideHeader = false,
+  actionPrimaryOverride,
+  children,
+}) => {
   const navigate = useNavigate();
   const [showPrivacy, setShowPrivacy] = useState<boolean>(false);
   const [exitConfirm, setExitConfirm] = useState<boolean>(false);
@@ -39,14 +48,21 @@ const Layout: FC<ILayout> = ({ Icon, labelPrimary, actionPrimary, actionSecondar
 
       <Styled.Content>{children}</Styled.Content>
 
-      <Styled.Actions style={{ opacity: hideHeader ? 0 : 1 }}>
-        <div>
-          <Button type='tertiary' label='<<<' onClick={!hideHeader ? actionSecondary : () => null} />
-        </div>
-        <div>
-          <Button type='primary' label={labelPrimary} onClick={!hideHeader ? actionPrimary : () => null} />
-        </div>
-      </Styled.Actions>
+      {(actionPrimary || actionSecondary) && (
+        <Styled.Actions style={{ opacity: hideHeader ? 0 : 1 }}>
+          {actionSecondary && (
+            <div>
+              <Button type='tertiary' label='<<<' onClick={!hideHeader ? actionSecondary : () => null} />
+            </div>
+          )}
+          {actionPrimary && !actionPrimaryOverride && (
+            <div>
+              <Button type='primary' label={labelPrimary} onClick={!hideHeader ? actionPrimary : () => null} />
+            </div>
+          )}
+          {actionPrimaryOverride}
+        </Styled.Actions>
+      )}
 
       {showPrivacy && (
         <Popup
