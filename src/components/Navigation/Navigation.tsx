@@ -58,7 +58,7 @@ const Navigation = () => {
 
         <Bubble type='yellow' speech='right'>
           <div className='fontLight' style={{ fontSize: '150px', lineHeight: '150px' }}>
-            Choose your
+            Pick your
           </div>
           <span style={{ fontSize: '180px', lineHeight: '180px' }}>fun!</span>
         </Bubble>

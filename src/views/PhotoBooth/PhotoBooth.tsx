@@ -262,21 +262,21 @@ const PhotoBooth = () => {
 
   const drawJaw = (landmark: any, zoom: number) => {
     const imgDim = {
-      height: 35,
-      width: 152,
+      height: 166,
+      width: 172,
     };
     const jaw = document.getElementById('JawDinosaur') as CanvasImageSource;
 
     const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
     const posX = offsetX - landmark?.x * webcamConstraints.width;
-    const posY = landmark?.y * webcamConstraints.height;
+    const posY = (landmark?.y - 0.1) * webcamConstraints.height;
     ctx.drawImage(jaw, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
   };
 
   const drawHead = (landmark: any, zoom: number) => {
     const imgDim = {
-      height: 418,
-      width: 540,
+      height: 376,
+      width: 382,
     };
     const jaw = document.getElementById('HeadDinosaur') as CanvasImageSource;
 
