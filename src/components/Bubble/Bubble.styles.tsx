@@ -24,7 +24,9 @@ export const Container = styled.div<{
         ? palette.grey.regular
         : props.type === 'yellow'
           ? palette.secondary.main
-          : palette.primary.main
+          : props.type === 'orange'
+            ? palette.highlight
+            : palette.primary.main
     } ${
       props.highlighted === 'true'
         ? `linear-gradient(180deg, ${

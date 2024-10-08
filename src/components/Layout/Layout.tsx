@@ -19,6 +19,7 @@ type ILayout = {
   actionSecondary?: () => void;
   hideHeader?: boolean;
   actionPrimaryOverride?: JSX.Element;
+  title?: string;
 };
 
 const Layout: FC<ILayout> = ({
@@ -28,6 +29,7 @@ const Layout: FC<ILayout> = ({
   actionSecondary,
   hideHeader = false,
   actionPrimaryOverride,
+  title,
   children,
 }) => {
   const navigate = useNavigate();
@@ -49,12 +51,13 @@ const Layout: FC<ILayout> = ({
       <Styled.Content>{children}</Styled.Content>
 
       {(actionPrimary || actionSecondary) && (
-        <Styled.Actions style={{ opacity: hideHeader ? 0 : 1 }}>
+        <Styled.Actions style={{ opacity: hideHeader ? 0 : 1 }} hastitle={title || ''}>
           {actionSecondary && (
             <div>
               <Button type='tertiary' label='<<<' onClick={!hideHeader ? actionSecondary : () => null} />
             </div>
           )}
+          {title && <Styled.ActionsTitle>{title}</Styled.ActionsTitle>}
           {actionPrimary && !actionPrimaryOverride && (
             <div>
               <Button type='primary' label={labelPrimary} onClick={!hideHeader ? actionPrimary : () => null} />

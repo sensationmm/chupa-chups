@@ -6,7 +6,7 @@ import { ReactComponent as SpeechIcon } from 'src/assets/images/speech.svg';
 
 import * as Styled from './Bubble.styles';
 
-export type IBubbleType = 'grey' | 'yellow' | 'red';
+export type IBubbleType = 'grey' | 'yellow' | 'red' | 'orange';
 
 export type IBubbleSpeech = 'none' | 'left' | 'right';
 
@@ -45,7 +45,9 @@ const Bubble: FC<IBubble> = ({
                   ? palette.grey.regular
                   : type === 'yellow'
                     ? palette.secondary.main
-                    : palette.primary.main,
+                    : type === 'orange'
+                      ? palette.highlight
+                      : palette.primary.main,
             }}
           />
         </Styled.Speech>
