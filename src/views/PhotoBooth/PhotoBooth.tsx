@@ -23,8 +23,11 @@ import { ReactComponent as Icon } from 'src/assets/images/chupa-chups-icon.svg';
 import EarLeftDinosaur from 'src/assets/images/filters/ear-left-dinosaur.png';
 import EarRightDinosaur from 'src/assets/images/filters/ear-right-dinosaur.png';
 import HeadDinosaur from 'src/assets/images/filters/head-dinosaur.png';
+import HeadTiger from 'src/assets/images/filters/head-tiger.png';
 import JawDinosaur from 'src/assets/images/filters/jaw-dinosaur.png';
+import JawTiger from 'src/assets/images/filters/jaw-tiger.png';
 import SnoutDinosaur from 'src/assets/images/filters/snout-dinosaur.png';
+import SnoutTiger from 'src/assets/images/filters/snout-tiger.png';
 import { ReactComponent as IconPhotoBooth } from 'src/assets/images/icon-photobooth.svg';
 import PhotoBoothCover from 'src/assets/images/photo-booth.png';
 
@@ -85,7 +88,7 @@ const PhotoBooth = () => {
       clearInterval(sendSegmentationInterval);
       clearInterval(takePictureInterval);
     };
-  }, [stepNum, faceLandmarker]);
+  }, [stepNum, faceLandmarker, selectedFilter]);
 
   useEffect(() => {
     if (takePictureCountdown === 0) {
@@ -125,17 +128,17 @@ const PhotoBooth = () => {
   const labels = ['Start', 'Continue', 'Capture', '', 'Finish', 'Restart'];
   const backgrounds = [Background1, Background2, Background3];
   const filters = [Elephant, Dinosaur, Tiger];
-  // const faces = [
-  //   { EarLeft: undefined, EarRightDinosaur: undefined, head: undefined, jaw: undefined, snout: undefined },
-  //   {
-  //     EarLeft: EarLeftDinosaur,
-  //     EarRightDinosaur: EarRightDinosaur,
-  //     head: HeadDinosaur,
-  //     jaw: JawDinosaur,
-  //     snout: SnoutDinosaur,
-  //   },
-  //   { EarLeft: undefined, EarRightDinosaur: undefined, head: undefined, jaw: undefined, snout: undefined },
-  // ];
+  const faces = [
+    { earLeft: '', earRight: '', head: '', jaw: '', snout: '' },
+    {
+      earLeft: 'EarLeftDinosaur',
+      earRight: 'EarRightDinosaur',
+      head: 'HeadDinosaur',
+      jaw: 'JawDinosaur',
+      snout: 'SnoutDinosaur',
+    },
+    { earLeft: '', earRight: '', head: 'HeadTiger', jaw: 'JawTiger', snout: 'SnoutTiger' },
+  ];
   const stepOptions = [
     {},
     { options: backgrounds, selected: selectedBackground, setSelected: setSelectedBackground },
@@ -226,12 +229,15 @@ const PhotoBooth = () => {
       height: 75,
       width: 90,
     };
-    const snout = document.getElementById('EarLeftDinosaur') as CanvasImageSource;
 
-    const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
-    const posX = offsetX - (landmark?.x * webcamConstraints.width + 30 * zoom);
-    const posY = landmark?.y * webcamConstraints.height;
-    ctx.drawImage(snout, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
+    if (faces[selectedFilter].earLeft !== '') {
+      const snout = document.getElementById(faces[selectedFilter].earLeft) as CanvasImageSource;
+
+      const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
+      const posX = offsetX - (landmark?.x * webcamConstraints.width + 30 * zoom);
+      const posY = landmark?.y * webcamConstraints.height;
+      ctx.drawImage(snout, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
+    }
   };
 
   const drawEarRight = (landmark: any, zoom: number) => {
@@ -239,12 +245,15 @@ const PhotoBooth = () => {
       height: 75,
       width: 90,
     };
-    const snout = document.getElementById('EarRightDinosaur') as CanvasImageSource;
 
-    const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
-    const posX = offsetX - landmark?.x * webcamConstraints.width + 30 * zoom;
-    const posY = landmark?.y * webcamConstraints.height;
-    ctx.drawImage(snout, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
+    if (faces[selectedFilter].earRight !== '') {
+      const snout = document.getElementById(faces[selectedFilter].earRight) as CanvasImageSource;
+
+      const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
+      const posX = offsetX - landmark?.x * webcamConstraints.width + 30 * zoom;
+      const posY = landmark?.y * webcamConstraints.height;
+      ctx.drawImage(snout, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
+    }
   };
 
   const drawSnout = (landmark: any, zoom: number) => {
@@ -252,38 +261,46 @@ const PhotoBooth = () => {
       height: 215,
       width: 197,
     };
-    const snout = document.getElementById('SnoutDinosaur') as CanvasImageSource;
 
-    const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
-    const posX = offsetX - landmark?.x * webcamConstraints.width;
-    const posY = landmark?.y * webcamConstraints.height;
-    ctx.drawImage(snout, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
+    if (faces[selectedFilter].snout !== '') {
+      const snout = document.getElementById(faces[selectedFilter].snout) as CanvasImageSource;
+
+      const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
+      const posX = offsetX - landmark?.x * webcamConstraints.width;
+      const posY = landmark?.y * webcamConstraints.height;
+      ctx.drawImage(snout, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
+    }
   };
 
   const drawJaw = (landmark: any, zoom: number) => {
     const imgDim = {
-      height: 166,
+      height: 229,
       width: 172,
     };
-    const jaw = document.getElementById('JawDinosaur') as CanvasImageSource;
 
-    const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
-    const posX = offsetX - landmark?.x * webcamConstraints.width;
-    const posY = (landmark?.y - 0.1) * webcamConstraints.height;
-    ctx.drawImage(jaw, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
+    if (faces[selectedFilter].jaw !== '') {
+      const jaw = document.getElementById(faces[selectedFilter].jaw) as CanvasImageSource;
+
+      const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
+      const posX = offsetX - landmark?.x * webcamConstraints.width;
+      const posY = (landmark?.y - 0.11) * webcamConstraints.height;
+      ctx.drawImage(jaw, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
+    }
   };
 
   const drawHead = (landmark: any, zoom: number) => {
     const imgDim = {
-      height: 376,
+      height: 500,
       width: 382,
     };
-    const jaw = document.getElementById('HeadDinosaur') as CanvasImageSource;
+    if (faces[selectedFilter].head !== '') {
+      const jaw = document.getElementById(faces[selectedFilter].head) as CanvasImageSource;
 
-    const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
-    const posX = offsetX - landmark?.x * webcamConstraints.width;
-    const posY = landmark?.y * webcamConstraints.height - 200 * zoom;
-    ctx.drawImage(jaw, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
+      const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
+      const posX = offsetX - landmark?.x * webcamConstraints.width;
+      const posY = landmark?.y * webcamConstraints.height - 200 * zoom;
+      ctx.drawImage(jaw, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
+    }
   };
 
   const drawFacialFilters = (landmarks: any) => {
@@ -465,11 +482,14 @@ const PhotoBooth = () => {
           )}
         </Styled.Container>
       )}
-      <img src={SnoutDinosaur} id={'SnoutDinosaur'} style={{ opacity: 0 }} />
-      <img src={JawDinosaur} id='JawDinosaur' style={{ opacity: 0 }} />
-      <img src={EarLeftDinosaur} id='EarLeftDinosaur' style={{ opacity: 0 }} />
-      <img src={EarRightDinosaur} id='EarRightDinosaur' style={{ opacity: 0 }} />
-      <img src={HeadDinosaur} id='HeadDinosaur' style={{ opacity: 0 }} />
+      <Styled.FilterImage src={SnoutDinosaur} id={'SnoutDinosaur'} />
+      <Styled.FilterImage src={JawDinosaur} id='JawDinosaur' />
+      <Styled.FilterImage src={EarLeftDinosaur} id='EarLeftDinosaur' />
+      <Styled.FilterImage src={EarRightDinosaur} id='EarRightDinosaur' />
+      <Styled.FilterImage src={HeadDinosaur} id='HeadDinosaur' />
+      <Styled.FilterImage src={JawTiger} id='JawTiger' />
+      <Styled.FilterImage src={SnoutTiger} id={'SnoutTiger'} />
+      <Styled.FilterImage src={HeadTiger} id='HeadTiger' />
     </Layout>
   );
 };

@@ -157,3 +157,9 @@ export const MaskInner = styled.div`
   background: ${palette.primary.contrast};
   opacity: 0.7;
 `;
+
+export const FilterImage = styled.img`
+  position: absolute;
+  top: 0;
+  opacity: 0;
+`;
