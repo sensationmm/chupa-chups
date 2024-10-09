@@ -28,7 +28,6 @@ import HeadDinosaur from 'src/assets/images/filters/head-dinosaur.png';
 import HeadElephant from 'src/assets/images/filters/head-elephant.png';
 import HeadTiger from 'src/assets/images/filters/head-tiger.png';
 import JawDinosaur from 'src/assets/images/filters/jaw-dinosaur.png';
-import JawElephant from 'src/assets/images/filters/jaw-elephant.png';
 import JawTiger from 'src/assets/images/filters/jaw-tiger.png';
 import SnoutDinosaur from 'src/assets/images/filters/snout-dinosaur.png';
 import SnoutElephant from 'src/assets/images/filters/snout-elephant.png';
@@ -138,7 +137,7 @@ const PhotoBooth = () => {
       earLeft: 'EarLeftElephant',
       earRight: 'EarRightElephant',
       head: 'HeadElephant',
-      jaw: 'JawElephant',
+      jaw: '',
       snout: 'SnoutElephant',
     },
     {
@@ -494,7 +493,6 @@ const PhotoBooth = () => {
         </Styled.Container>
       )}
       <Styled.FilterImage src={SnoutElephant} id={'SnoutElephant'} />
-      <Styled.FilterImage src={JawElephant} id='JawElephant' />
       <Styled.FilterImage src={HeadElephant} id='HeadElephant' />
       <Styled.FilterImage src={EarLeftElephant} id='EarLeftElephant' />
       <Styled.FilterImage src={EarRightElephant} id='EarRightElephant' />
