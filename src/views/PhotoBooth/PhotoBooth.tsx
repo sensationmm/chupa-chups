@@ -47,7 +47,7 @@ const PhotoBooth = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null!);
   const imgRef = useRef<HTMLImageElement>(null!);
 
-  const [stepNum, setStepNum] = useState<StepsEnum>(StepsEnum.SELECT_FILTER);
+  const [stepNum, setStepNum] = useState<StepsEnum>(StepsEnum.START);
   const [url, setUrl] = useState<string>('');
   const [cameraReady, setCameraReady] = useState<boolean>(true);
   const [takePictureCountdown, setTakePictureCountdown] = useState<number>(3);
@@ -111,6 +111,7 @@ const PhotoBooth = () => {
 
   useEffect(() => {
     stepNum === StepsEnum.PHOTO_CAPTURE && takePicture();
+    stepNum === StepsEnum.START && init(faceLandmarker);
   }, [stepNum]);
 
   const titles = [
@@ -367,13 +368,13 @@ const PhotoBooth = () => {
   };
 
   const onNextStep = () => {
-    if (stepNum < 4 || stepNum === 5) {
+    if (stepNum < 4) {
       setStepNum(stepNum + 1);
     } else if (stepNum === 4) {
       setStepNum(stepNum + 1);
       savePhoto();
     } else {
-      navigate('/photo-booth');
+      setStepNum(StepsEnum.START);
     }
   };
 
