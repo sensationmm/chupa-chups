@@ -21,12 +21,17 @@ import Background2 from 'src/assets/images/BG2.jpg';
 import Background3 from 'src/assets/images/BG3.jpg';
 import { ReactComponent as Icon } from 'src/assets/images/chupa-chups-icon.svg';
 import EarLeftDinosaur from 'src/assets/images/filters/ear-left-dinosaur.png';
+import EarLeftElephant from 'src/assets/images/filters/ear-left-elephant.png';
 import EarRightDinosaur from 'src/assets/images/filters/ear-right-dinosaur.png';
+import EarRightElephant from 'src/assets/images/filters/ear-right-elephant.png';
 import HeadDinosaur from 'src/assets/images/filters/head-dinosaur.png';
+import HeadElephant from 'src/assets/images/filters/head-elephant.png';
 import HeadTiger from 'src/assets/images/filters/head-tiger.png';
 import JawDinosaur from 'src/assets/images/filters/jaw-dinosaur.png';
+import JawElephant from 'src/assets/images/filters/jaw-elephant.png';
 import JawTiger from 'src/assets/images/filters/jaw-tiger.png';
 import SnoutDinosaur from 'src/assets/images/filters/snout-dinosaur.png';
+import SnoutElephant from 'src/assets/images/filters/snout-elephant.png';
 import SnoutTiger from 'src/assets/images/filters/snout-tiger.png';
 import { ReactComponent as IconPhotoBooth } from 'src/assets/images/icon-photobooth.svg';
 import PhotoBoothCover from 'src/assets/images/photo-booth.png';
@@ -66,10 +71,10 @@ const PhotoBooth = () => {
 
   const facemapPoints = useMemo(
     () => ({
-      earLeft: 332,
-      earRight: 103,
+      earLeft: 297,
+      earRight: 67,
       head: 10,
-      jaw: 14,
+      jaw: 16,
       snout: 6,
     }),
     []
@@ -129,7 +134,13 @@ const PhotoBooth = () => {
   const backgrounds = [Background1, Background2, Background3];
   const filters = [Elephant, Dinosaur, Tiger];
   const faces = [
-    { earLeft: '', earRight: '', head: '', jaw: '', snout: '' },
+    {
+      earLeft: 'EarLeftElephant',
+      earRight: 'EarRightElephant',
+      head: 'HeadElephant',
+      jaw: 'JawElephant',
+      snout: 'SnoutElephant',
+    },
     {
       earLeft: 'EarLeftDinosaur',
       earRight: 'EarRightDinosaur',
@@ -226,8 +237,8 @@ const PhotoBooth = () => {
 
   const drawEarLeft = (landmark: any, zoom: number) => {
     const imgDim = {
-      height: 75,
-      width: 90,
+      height: 100,
+      width: 154,
     };
 
     if (faces[selectedFilter].earLeft !== '') {
@@ -242,8 +253,8 @@ const PhotoBooth = () => {
 
   const drawEarRight = (landmark: any, zoom: number) => {
     const imgDim = {
-      height: 75,
-      width: 90,
+      height: 100,
+      width: 154,
     };
 
     if (faces[selectedFilter].earRight !== '') {
@@ -258,8 +269,8 @@ const PhotoBooth = () => {
 
   const drawSnout = (landmark: any, zoom: number) => {
     const imgDim = {
-      height: 215,
-      width: 197,
+      height: 351,
+      width: 230,
     };
 
     if (faces[selectedFilter].snout !== '') {
@@ -291,7 +302,7 @@ const PhotoBooth = () => {
   const drawHead = (landmark: any, zoom: number) => {
     const imgDim = {
       height: 500,
-      width: 382,
+      width: 534,
     };
     if (faces[selectedFilter].head !== '') {
       const jaw = document.getElementById(faces[selectedFilter].head) as CanvasImageSource;
@@ -482,11 +493,18 @@ const PhotoBooth = () => {
           )}
         </Styled.Container>
       )}
+      <Styled.FilterImage src={SnoutElephant} id={'SnoutElephant'} />
+      <Styled.FilterImage src={JawElephant} id='JawElephant' />
+      <Styled.FilterImage src={HeadElephant} id='HeadElephant' />
+      <Styled.FilterImage src={EarLeftElephant} id='EarLeftElephant' />
+      <Styled.FilterImage src={EarRightElephant} id='EarRightElephant' />
+
       <Styled.FilterImage src={SnoutDinosaur} id={'SnoutDinosaur'} />
       <Styled.FilterImage src={JawDinosaur} id='JawDinosaur' />
       <Styled.FilterImage src={EarLeftDinosaur} id='EarLeftDinosaur' />
       <Styled.FilterImage src={EarRightDinosaur} id='EarRightDinosaur' />
       <Styled.FilterImage src={HeadDinosaur} id='HeadDinosaur' />
+
       <Styled.FilterImage src={JawTiger} id='JawTiger' />
       <Styled.FilterImage src={SnoutTiger} id={'SnoutTiger'} />
       <Styled.FilterImage src={HeadTiger} id='HeadTiger' />
