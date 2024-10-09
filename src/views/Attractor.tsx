@@ -1,8 +1,9 @@
 import { MouseEvent, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import Bubble from 'src/components/Bubble/Bubble';
 import Popup from 'src/components/Popup/Popup';
+
+import Attractor1 from 'src/assets/videos/attractor1.mp4';
 
 import * as Styled from './Attractor.styles';
 
@@ -17,12 +18,9 @@ const Attractor = () => {
 
   return (
     <Styled.Container onClick={() => setShowVerification(true)}>
-      <Styled.Video>Videos coming soon</Styled.Video>
-      <Styled.Cta>
-        <Bubble type='grey' hasHighlight speech='left' centered>
-          Touch to Start
-        </Bubble>
-      </Styled.Cta>
+      <Styled.Video width='1080' height='1920' autoPlay={true} loop={true} muted>
+        <source src={Attractor1} type='video/mp4' />
+      </Styled.Video>
 
       {showVerification && (
         <Popup
