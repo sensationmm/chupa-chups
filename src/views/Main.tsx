@@ -49,12 +49,12 @@ const Main = () => {
 
   const convertLocation = (loc: number, type: 'x' | 'y') => {
     const adjustment = type === 'y' ? 90 : 100;
-    return `${adjustment - loc * 100}%`;
+    return `${adjustment - parseFloat(loc.toFixed(2)) * 100}%`;
   };
 
   useEffect(() => {
     const setEmoji = (emoji: IEmotion, confidence: string, locationX: number, locationY: number) => {
-      parseInt(confidence) > 60 && setEmotion(emoji);
+      (parseInt(confidence) > 60 || emoji === 'neutral') && setEmotion(emoji);
       setLocation({ x: convertLocation(locationX, 'x'), y: convertLocation(locationY, 'y') });
     };
 

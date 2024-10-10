@@ -27,6 +27,9 @@ export const ChupBotHead = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
+  transition: linear 0.1s all;
+  left: 0;
+  top: 0;
 `;
 
 const pulseAnimation = keyframes`
