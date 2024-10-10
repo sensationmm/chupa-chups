@@ -540,11 +540,11 @@ const Facts = () => {
   }, [slideOffsets, handleScroll]);
 
   const prevSlide = () => {
-    slideContainerRef.current?.scrollTo({ left: scrollToOffsets[activeSlide - 1] });
+    slideContainerRef.current?.scrollTo({ behavior: 'smooth', left: scrollToOffsets[activeSlide - 1] });
   };
 
   const nextSlide = () => {
-    slideContainerRef.current?.scrollTo({ left: scrollToOffsets[activeSlide + 1] });
+    slideContainerRef.current?.scrollTo({ behavior: 'smooth', left: scrollToOffsets[activeSlide + 1] });
   };
 
   return (
