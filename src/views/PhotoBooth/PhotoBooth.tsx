@@ -10,7 +10,9 @@ import { webcamConstraints } from 'src/config/camera';
 import config from 'src/config/photo-booth.json';
 import { useFaceDetectionContext } from 'src/context/FaceDetectionContext';
 import { genUuid } from 'src/utils/genUuid';
+import useNetworkStatus from 'src/utils/useNetworkStatus';
 
+import Button from 'src/components/Button/Button';
 import Layout from 'src/components/Layout/Layout';
 import QRCode from 'src/components/QRCode/QRCode';
 
@@ -44,6 +46,7 @@ import { Results, SelfieSegmentation } from '@mediapipe/selfie_segmentation';
 
 const PhotoBooth = () => {
   const navigate = useNavigate();
+  const { isOnline } = useNetworkStatus();
 
   const canvasRef = useRef<HTMLCanvasElement>(null!);
   const imgRef = useRef<HTMLImageElement>(null!);
@@ -60,6 +63,7 @@ const PhotoBooth = () => {
   const [finalSelfieData, setFinalSelfieData] = useState<string>('');
   const [pictureCaptured, setPictureCaptured] = useState<boolean>(false);
   const [pictureReady, setPictureReady] = useState<boolean>(false);
+  const [saveFailed, setSaveFailed] = useState<boolean>(false);
 
   const { webcamRef } = useFaceDetectionContext();
 
@@ -67,6 +71,7 @@ const PhotoBooth = () => {
   let selfieSegmentation: SelfieSegmentation;
   let sendSegmentationInterval: NodeJS.Timer;
   let takePictureInterval: NodeJS.Timer;
+  let retryTimeout: NodeJS.Timer;
   let faceLandmarks: any;
 
   const facemapPoints = useMemo(
@@ -92,6 +97,7 @@ const PhotoBooth = () => {
     return () => {
       clearInterval(sendSegmentationInterval);
       clearInterval(takePictureInterval);
+      clearTimeout(retryTimeout);
     };
   }, [stepNum, faceLandmarker, selectedFilter]);
 
@@ -120,6 +126,10 @@ const PhotoBooth = () => {
       label: StepsEnum[stepNum].toString(),
     });
   }, [stepNum]);
+
+  useEffect(() => {
+    isOnline && stepNum === 5 && savePhoto();
+  }, [isOnline]);
 
   const titles = [
     '',
@@ -339,6 +349,7 @@ const PhotoBooth = () => {
   };
 
   const savePhoto = () => {
+    setSaveFailed(false);
     const uuid = genUuid();
     setUrl(config.s3BucketUrl + uuid + '.png');
 
@@ -360,7 +371,10 @@ const PhotoBooth = () => {
         return response.json();
       })
       .then(console.log)
-      .catch(console.error);
+      .catch((e) => {
+        console.error(e);
+        setSaveFailed(true);
+      });
   };
 
   const onPrevStep = () => {
@@ -379,7 +393,7 @@ const PhotoBooth = () => {
       setStepNum(stepNum + 1);
     } else if (stepNum === 4) {
       setStepNum(stepNum + 1);
-      savePhoto();
+      isOnline && savePhoto();
     } else {
       ReactGA.event({
         action: 'Next Step',
@@ -387,7 +401,15 @@ const PhotoBooth = () => {
         label: 'RESTART',
       });
       setStepNum(StepsEnum.START);
+      setTakePictureCountdown(3);
+      init(faceLandmarker);
     }
+  };
+
+  const retrySave = () => {
+    setPictureReady(false);
+    setSaveFailed(false);
+    retryTimeout = setTimeout(() => savePhoto(), 2000);
   };
 
   return (
@@ -396,7 +418,11 @@ const PhotoBooth = () => {
       labelPrimary={labels[stepNum]}
       actionPrimary={onNextStep}
       actionSecondary={onPrevStep}
-      hideHeader={stepNum === StepsEnum.PHOTO_CAPTURE || (stepNum === StepsEnum.DOWNLOAD && !pictureReady)}
+      hideHeader={
+        stepNum === StepsEnum.PHOTO_CAPTURE ||
+        (stepNum === StepsEnum.DOWNLOAD && !pictureReady && isOnline) ||
+        (stepNum === StepsEnum.DOWNLOAD && saveFailed)
+      }
     >
       {stepNum === StepsEnum.START ? (
         <Styled.Intro>
@@ -489,13 +515,30 @@ const PhotoBooth = () => {
 
           {stepNum === StepsEnum.SELECT_BADGES && <Styled.CameraFlash />}
 
-          {stepNum === StepsEnum.DOWNLOAD && !pictureReady && (
+          {!isOnline && stepNum === StepsEnum.DOWNLOAD && (
+            <Styled.ShowQRCode style={{ top: `${(webcamConstraints.width || 0) + 220}px` }}>
+              <h2 style={{ textAlign: 'center' }}>
+                Experience Offline
+                <br />
+                Cannot download selfie
+              </h2>
+            </Styled.ShowQRCode>
+          )}
+
+          {isOnline && saveFailed && stepNum === StepsEnum.DOWNLOAD && (
+            <div style={{ top: `${(webcamConstraints.width || 0) + 220}px` }}>
+              <h2 style={{ textAlign: 'center' }}>Save Failed</h2>
+              <Button onClick={retrySave} label='Retry' />
+            </div>
+          )}
+
+          {!saveFailed && isOnline && stepNum === StepsEnum.DOWNLOAD && !pictureReady && (
             <Styled.LoadingQRCode style={{ top: `${(webcamConstraints.width || 0) + 240}px` }}>
               <Loader color={palette.secondary.main} size={200} />
             </Styled.LoadingQRCode>
           )}
 
-          {stepNum === StepsEnum.DOWNLOAD && pictureReady && (
+          {!saveFailed && isOnline && stepNum === StepsEnum.DOWNLOAD && pictureReady && (
             <Styled.ShowQRCode style={{ top: `${(webcamConstraints.width || 0) + 220}px` }}>
               <QRCode url={url} />
               <h2>

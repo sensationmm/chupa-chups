@@ -1,4 +1,4 @@
-import { FC, useMemo, useRef, useState } from 'react';
+import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import { Image as KonvaImage, Layer as KonvaLayer, Stage as KonvaStage } from 'react-konva';
 
 import palette from 'src/colors';
@@ -45,6 +45,10 @@ const Badges: FC<IBadges> = ({ pictureData, saveCanvas, selectedBackground }): J
 
   const [stickersLayer, setStickersLayer] = useState<JSX.Element[]>([]);
   const [isDragAndDrop, setIsDragAndDrop] = useState<boolean>(false);
+
+  useEffect(() => {
+    onComplete();
+  }, []);
 
   const onCanvasClicked = (x: number, y: number): void => {
     const clonedElem = dragImgRef.current.cloneNode(true) as HTMLImageElement;
