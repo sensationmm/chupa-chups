@@ -1,17 +1,8 @@
 import styled, { createGlobalStyle } from 'styled-components';
 
-import ChampionBantamweightEot from './assets/fonts/ChampionHTF-Bantamweight.eot';
-import ChampionBantamweightSvg from './assets/fonts/ChampionHTF-Bantamweight.svg';
-import ChampionBantamweightTtf from './assets/fonts/ChampionHTF-Bantamweight.ttf';
-import ChampionBantamweightWoff from './assets/fonts/ChampionHTF-Bantamweight.woff';
-import ChampionBantamweightWoff2 from './assets/fonts/ChampionHTF-Bantamweight.woff2';
-import ChampionHeavyweightEot from './assets/fonts/ChampionHTF-Heavyweight.eot';
-import ChampionHeavyweightSvg from './assets/fonts/ChampionHTF-Heavyweight.svg';
-import ChampionHeavyweightTtf from './assets/fonts/ChampionHTF-Heavyweight.ttf';
-import ChampionHeavyweightWoff from './assets/fonts/ChampionHTF-Heavyweight.woff';
-import ChampionHeavyweightWoff2 from './assets/fonts/ChampionHTF-Heavyweight.woff2';
-import palette from './colors';
-import { pulseAnimation } from './views/Main.styles';
+import palette from 'src/colors';
+
+import { pulseAnimation } from 'src/views/Main.styles';
 
 export const GlobalStyles = createGlobalStyle`
   @font-face {
@@ -19,12 +10,7 @@ export const GlobalStyles = createGlobalStyle`
     font-weight: normal;
     font-style: normal;
     font-display: swap;
-    src: url(${ChampionBantamweightEot});
-    src: url(${ChampionBantamweightEot}) format('embedded-opentype'),
-      url(${ChampionBantamweightWoff2}) format('woff2'),
-      url(${ChampionBantamweightWoff}) format('woff'),
-      url(${ChampionBantamweightTtf}) format('truetype'),
-      url(${ChampionBantamweightSvg}) format('svg');
+    src: url('fonts/ChampionHTF-Bantamweight.woff2') format('woff2');
   }
 
   @font-face {
@@ -32,12 +18,7 @@ export const GlobalStyles = createGlobalStyle`
     font-weight: normal;
     font-style: normal;
     font-display: swap;
-    src: url(${ChampionHeavyweightEot});
-    src: url(${ChampionHeavyweightEot}) format('embedded-opentype'),
-      url(${ChampionHeavyweightWoff2}) format('woff2'),
-      url(${ChampionHeavyweightWoff}) format('woff'),
-      url(${ChampionHeavyweightTtf}) format('truetype'),
-      url(${ChampionHeavyweightSvg}) format('svg');
+    src: url('fonts/ChampionHTF-Heavyweight.woff2') format('woff2');
   }
 
   html,
