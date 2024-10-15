@@ -1,5 +1,6 @@
 import { createRef, useEffect, useRef, useState } from 'react';
 import { findLastIndex } from 'lodash';
+import ReactGA from 'react-ga4';
 import { useNavigate } from 'react-router-dom';
 
 import { debounce } from 'src/utils/debounce';
@@ -521,9 +522,18 @@ const Facts = () => {
     if (scrollPosition !== undefined) {
       if (scrollPosition > slideOffsets[activeSlide]) {
         const newIndex = slideOffsets.findIndex((offset) => offset > scrollPosition);
+        ReactGA.event({
+          action: `Scroll back`,
+          category: 'Timeline',
+        });
         setActiveSlide(newIndex);
       } else if (scrollPosition < slideOffsets[activeSlide]) {
         const newIndex = findLastIndex(slideOffsets, (offset) => offset < scrollPosition);
+
+        ReactGA.event({
+          action: `Scroll forward`,
+          category: 'Timeline',
+        });
         setActiveSlide(newIndex + 1);
       }
     }
@@ -540,10 +550,18 @@ const Facts = () => {
   }, [slideOffsets, handleScroll]);
 
   const prevSlide = () => {
+    ReactGA.event({
+      action: `Previous slide`,
+      category: 'Timeline',
+    });
     slideContainerRef.current?.scrollTo({ behavior: 'smooth', left: scrollToOffsets[activeSlide - 1] });
   };
 
   const nextSlide = () => {
+    ReactGA.event({
+      action: `Next Slide`,
+      category: 'Timeline',
+    });
     slideContainerRef.current?.scrollTo({ behavior: 'smooth', left: scrollToOffsets[activeSlide + 1] });
   };
 

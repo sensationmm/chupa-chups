@@ -1,5 +1,8 @@
 import { MouseEvent, useState } from 'react';
+import ReactGA from 'react-ga4';
 import { useNavigate } from 'react-router-dom';
+
+import { useAnalyticsContext } from 'src/context/AnalyticsContext';
 
 import Popup from 'src/components/Popup/Popup';
 
@@ -11,9 +14,17 @@ const Attractor = () => {
   const navigate = useNavigate();
   const [showVerification, setShowVerification] = useState<boolean>(false);
 
+  const { setStartTime } = useAnalyticsContext();
+
   const declineVerification = (e: MouseEvent<HTMLElement>) => {
     e.stopPropagation();
     setShowVerification(false);
+  };
+
+  const onStart = () => {
+    ReactGA.send({ eventName: 'session_start', hitType: 'event' });
+    setStartTime(Date.now());
+    navigate('/main');
   };
 
   return (
@@ -29,7 +40,7 @@ const Attractor = () => {
               Are you <em>13</em> years or older?
             </>
           }
-          actionPrimary={() => navigate('/main')}
+          actionPrimary={onStart}
           actionSecondary={declineVerification}
         >
           <p>

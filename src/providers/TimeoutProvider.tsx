@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { useAnalyticsContext } from 'src/context/AnalyticsContext';
+import { endSession } from 'src/utils/analytics';
+
 import Popup from 'src/components/Popup/Popup';
 
 type ITimeoutProvider = {
@@ -16,6 +19,8 @@ export function TimeoutProvider({ children }: ITimeoutProvider) {
   const [stillThereCountdown, setStillThereCountdown] = useState<number>(10);
   const [showIdleModal, setShowIdleModal] = useState<boolean>(false);
   const stillThereTimeout = useRef<NodeJS.Timeout>();
+
+  const { startTime, setStartTime } = useAnalyticsContext();
 
   const clearIdle = () => {
     clearTimeout(stillThereTimeout.current);
@@ -52,6 +57,7 @@ export function TimeoutProvider({ children }: ITimeoutProvider) {
 
   useEffect(() => {
     if (stillThereCountdown === 0) {
+      startTime && endSession(startTime, setStartTime);
       clearIdle();
       navigate('/');
     }

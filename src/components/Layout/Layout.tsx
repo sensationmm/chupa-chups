@@ -1,4 +1,5 @@
-import { FC, FunctionComponent, SVGProps, useState } from 'react';
+import { FC, FunctionComponent, SVGProps, useEffect, useState } from 'react';
+import ReactGA from 'react-ga4';
 import { useNavigate } from 'react-router-dom';
 
 import Button from 'src/components/Button/Button';
@@ -35,6 +36,22 @@ const Layout: FC<ILayout> = ({
   const navigate = useNavigate();
   const [showPrivacy, setShowPrivacy] = useState<boolean>(false);
   const [exitConfirm, setExitConfirm] = useState<boolean>(false);
+
+  const onExit = () => {
+    ReactGA.event({
+      action: `Back to Home`,
+      category: 'Navigation',
+    });
+    navigate('/main');
+  };
+
+  useEffect(() => {
+    showPrivacy &&
+      ReactGA.event({
+        action: `Show Privacy Policay`,
+        category: 'Navigation',
+      });
+  }, [showPrivacy]);
 
   return (
     <Styled.Container>
@@ -84,11 +101,7 @@ const Layout: FC<ILayout> = ({
       )}
 
       {exitConfirm && (
-        <Popup
-          title={<em>Exit?</em>}
-          actionPrimary={() => navigate('/main')}
-          actionSecondary={() => setExitConfirm(false)}
-        >
+        <Popup title={<em>Exit?</em>} actionPrimary={onExit} actionSecondary={() => setExitConfirm(false)}>
           <p>
             Do you want to return to the <strong>Home Screen?</strong>
           </p>

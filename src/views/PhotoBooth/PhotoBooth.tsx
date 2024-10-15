@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FaceLandmarker, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3';
+import ReactGA from 'react-ga4';
 import { useNavigate } from 'react-router-dom';
 import Loader from 'react-spinners/PuffLoader';
 
@@ -112,6 +113,12 @@ const PhotoBooth = () => {
   useEffect(() => {
     stepNum === StepsEnum.PHOTO_CAPTURE && takePicture();
     stepNum === StepsEnum.START && init(faceLandmarker);
+
+    ReactGA.event({
+      action: 'Next Step',
+      category: 'Photo Booth',
+      label: StepsEnum[stepNum].toString(),
+    });
   }, [stepNum]);
 
   const titles = [
@@ -374,6 +381,11 @@ const PhotoBooth = () => {
       setStepNum(stepNum + 1);
       savePhoto();
     } else {
+      ReactGA.event({
+        action: 'Next Step',
+        category: 'Photo Booth',
+        label: 'RESTART',
+      });
       setStepNum(StepsEnum.START);
     }
   };

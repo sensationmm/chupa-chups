@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import ReactGA from 'react-ga4';
 import { useNavigate } from 'react-router-dom';
 
 import GamesConfig from 'src/config/games.json';
@@ -23,6 +24,14 @@ const Games = () => {
   const [showGame, setShowGame] = useState<GameType>(null!);
 
   const isGameScreen = showGame !== null;
+
+  useEffect(() => {
+    showGame !== null &&
+      ReactGA.event({
+        action: `${showGame} played`,
+        category: 'Games',
+      });
+  }, [showGame]);
 
   return (
     <Layout
