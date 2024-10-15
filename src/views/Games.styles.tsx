@@ -35,8 +35,24 @@ export const PlayGame = styled.iframe`
   border: 0;
 `;
 
+export const GameOffline = styled.div`
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.7);
+  font-size: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+`;
+
 export const QRCode = styled.div`
   position: absolute;
+  z-index: 4;
   top: 20px;
   right: 20px;
 `;
@@ -64,6 +80,7 @@ export const ShowQRCode = styled.div`
 
 export const CTA = styled.div`
   position: absolute;
+  z-index: 2;
   bottom: 30px;
   right: 40px;
 `;

@@ -3,6 +3,7 @@ import ReactGA from 'react-ga4';
 import { useNavigate } from 'react-router-dom';
 
 import GamesConfig from 'src/config/games.json';
+import useNetworkStatus from 'src/utils/useNetworkStatus';
 
 import Button from 'src/components/Button/Button';
 import Layout from 'src/components/Layout/Layout';
@@ -20,6 +21,7 @@ enum GameType {
 }
 const Games = () => {
   const navigate = useNavigate();
+  const { isOnline } = useNetworkStatus();
 
   const [showGame, setShowGame] = useState<GameType>(null!);
 
@@ -32,6 +34,16 @@ const Games = () => {
         category: 'Games',
       });
   }, [showGame]);
+
+  const OfflineWarning = () => (
+    <Styled.GameOffline>
+      Experience Offline
+      <br />
+      Game Unavailable
+      <br />
+      Use QR Code to play
+    </Styled.GameOffline>
+  );
 
   return (
     <Layout
@@ -53,6 +65,8 @@ const Games = () => {
           <Styled.Game>
             <img src={GameCards} />
 
+            {!isOnline && <OfflineWarning />}
+
             <Styled.QRCode>
               <QRCode url={GamesConfig.MEMORY_CARDS} size={100} />
             </Styled.QRCode>
@@ -68,6 +82,8 @@ const Games = () => {
             <Styled.QRCode>
               <QRCode url={GamesConfig.PACMAN} size={100} />
             </Styled.QRCode>
+
+            {!isOnline && <OfflineWarning />}
 
             <Styled.CTA>
               <Button label='Play' onClick={() => setShowGame(GameType.PACMAN)} />
