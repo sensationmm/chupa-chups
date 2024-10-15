@@ -6,6 +6,7 @@ import { FaceDetectionProvider } from './providers/FaceDetectionProvider';
 import { TimeoutProvider } from './providers/TimeoutProvider';
 
 function App() {
+  const { isOnline } = useNetworkStatus();
   return (
     <>
       <Styled.GlobalStyles />
@@ -14,6 +15,11 @@ function App() {
           <FaceDetectionProvider>
             <Camera /> {/* TODO: load this only on required photobooth pages */}
             <Outlet />
+            {!isOnline && (
+              <Styled.WifiIndicator>
+                <IconWifiOff />
+              </Styled.WifiIndicator>
+            )}
           </FaceDetectionProvider>
         </Styled.Wrapper>
       </TimeoutProvider>

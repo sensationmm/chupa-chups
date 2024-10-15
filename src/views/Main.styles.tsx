@@ -32,7 +32,7 @@ export const ChupBotHead = styled.div`
   top: 0;
 `;
 
-const pulseAnimation = keyframes`
+export const pulseAnimation = keyframes`
   0%   { opacity: 0; }
   40%  { opacity: 1; }
   60%  { opacity: 1; }

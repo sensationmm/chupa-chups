@@ -11,6 +11,7 @@ import ChampionHeavyweightTtf from './assets/fonts/ChampionHTF-Heavyweight.ttf';
 import ChampionHeavyweightWoff from './assets/fonts/ChampionHTF-Heavyweight.woff';
 import ChampionHeavyweightWoff2 from './assets/fonts/ChampionHTF-Heavyweight.woff2';
 import palette from './colors';
+import { pulseAnimation } from './views/Main.styles';
 
 export const GlobalStyles = createGlobalStyle`
   @font-face {
@@ -117,4 +118,16 @@ export const Wrapper = styled.main`
   padding: 70px;
   width: calc(100vw - 140px);
   height: calc(100vh - 140px);
+`;
+
+export const WifiIndicator = styled.div`
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  height: 20px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  animation: ${pulseAnimation} 2s infinite;
 `;
