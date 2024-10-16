@@ -6,7 +6,7 @@ import { useAnalyticsContext } from 'src/context/AnalyticsContext';
 
 import Popup from 'src/components/Popup/Popup';
 
-import Attractor1 from 'src/assets/videos/attractor1.mp4';
+import AttractorVideo from 'src/assets/videos/attractor.mp4';
 
 import * as Styled from './Attractor.styles';
 
@@ -30,7 +30,7 @@ const Attractor = () => {
   return (
     <Styled.Container onClick={() => setShowVerification(true)}>
       <Styled.Video width='1080' height='1920' autoPlay={true} loop={true} muted>
-        <source src={Attractor1} type='video/mp4' />
+        <source src={AttractorVideo} type='video/mp4' />
       </Styled.Video>
 
       {showVerification && (
