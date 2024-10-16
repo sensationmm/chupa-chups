@@ -167,12 +167,6 @@ const PhotoBooth = () => {
     },
     { earLeft: '', earRight: '', head: 'HeadTiger', jaw: 'JawTiger', snout: 'SnoutTiger' },
   ];
-  const stepOptions = [
-    {},
-    { options: backgrounds, selected: selectedBackground, setSelected: setSelectedBackground },
-    { options: filters, selected: selectedFilter, setSelected: setSelectedFilter },
-    {},
-  ];
 
   const createFaceLandmarker = async () => {
     const filesetResolver = await FilesetResolver.forVisionTasks(
@@ -514,17 +508,6 @@ const PhotoBooth = () => {
                   <img src={bg} alt={`Filter ${count + 1}`} />
                 </div>
               ))}
-
-            {/* {[StepsEnum.SELECT_SCENE, StepsEnum.SELECT_FILTER].includes(stepNum) &&
-              stepOptions[stepNum]?.options?.map((bg, count) => (
-                <Styled.Option
-                  key={`${stepNum === StepsEnum.SELECT_SCENE ? 'background' : 'filter'}-option-${count}`}
-                  selected={stepOptions[stepNum].selected === count}
-                  onClick={() => stepOptions[stepNum].setSelected?.(count)}
-                >
-                  <img src={bg} alt={`${stepNum === StepsEnum.SELECT_SCENE ? 'Background' : 'Filter'} ${count + 1}`} />
-                </Styled.Option>
-              ))} */}
           </Styled.Options>
 
           {stepNum === StepsEnum.PHOTO_CAPTURE && (
