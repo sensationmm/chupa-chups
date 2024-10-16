@@ -5,22 +5,6 @@ import palette from 'src/colors';
 import { pulseAnimation } from 'src/views/Main.styles';
 
 export const GlobalStyles = createGlobalStyle`
-  @font-face {
-    font-family: 'ChampionBantamweight';
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-    src: url('fonts/ChampionHTF-Bantamweight.woff2') format('woff2');
-  }
-
-  @font-face {
-    font-family: 'ChampionHeavyweight';
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-    src: url('fonts/ChampionHTF-Heavyweight.woff2') format('woff2');
-  }
-
   html,
   body {
     padding: 0;
