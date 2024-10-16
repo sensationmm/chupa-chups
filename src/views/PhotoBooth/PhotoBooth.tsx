@@ -2,9 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { FaceLandmarker, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3';
 import ReactGA from 'react-ga4';
 import { useNavigate } from 'react-router-dom';
-import Loader from 'react-spinners/PuffLoader';
-
-import palette from 'src/colors';
 
 import { webcamConstraints } from 'src/config/camera';
 import config from 'src/config/photo-booth.json';
@@ -14,6 +11,7 @@ import useNetworkStatus from 'src/utils/useNetworkStatus';
 
 import Button from 'src/components/Button/Button';
 import Layout from 'src/components/Layout/Layout';
+import Loader from 'src/components/Loader/Loader';
 import QRCode from 'src/components/QRCode/QRCode';
 
 import Dinosaur from 'src/assets/images/avatar-dinosaur.png';
@@ -429,7 +427,7 @@ const PhotoBooth = () => {
           <Styled.Camera style={{ top: stepNum === StepsEnum.DOWNLOAD ? '170px' : undefined }}>
             {!cameraReady && !pictureCaptured && (
               <Styled.CameraLoader>
-                <Loader color={palette.secondary.main} size={200} />
+                <Loader />
               </Styled.CameraLoader>
             )}
 
@@ -539,7 +537,7 @@ const PhotoBooth = () => {
 
           {!saveFailed && isOnline && stepNum === StepsEnum.DOWNLOAD && !pictureReady && (
             <Styled.LoadingQRCode style={{ top: `${(webcamConstraints.width || 0) + 240}px` }}>
-              <Loader color={palette.secondary.main} size={200} />
+              <Loader />
             </Styled.LoadingQRCode>
           )}
 

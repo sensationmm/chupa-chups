@@ -21,10 +21,10 @@ const Navigation = () => {
   const handRotations = ['140deg', '100deg', '50deg', '0deg'];
   const imageStyles: CSSProperties = { position: 'relative', right: 0, top: '-110px' };
   const image = [
-    <img src={ChatBot} key='nav-chupbot' style={imageStyles} />,
-    <img src={Smile321} key='nav-photo-booth' style={{ ...imageStyles, right: '-20px', top: '-130px' }} />,
-    <img src={LetsPlay} key='nav-games' style={{ ...imageStyles, top: '-120px' }} />,
-    <img src={OurStory} key='navi-facts' style={imageStyles} />,
+    { key: 'nav-chupbot', src: ChatBot, style: imageStyles },
+    { key: 'nav-photo-booth', src: Smile321, style: { ...imageStyles, right: '-20px', top: '-130px' } },
+    { key: 'nav-games', src: LetsPlay, style: { ...imageStyles, top: '-120px' } },
+    { key: 'navi-facts', src: OurStory, style: imageStyles },
   ];
   const links = ['/main', '/photo-booth', '/games', '/facts'];
 
@@ -53,7 +53,13 @@ const Navigation = () => {
       <Styled.IntroPanel>
         <Bubble type='yellow'>
           <div style={{ height: '120px' }} onClick={() => navigate(links[handAnimationStep])}>
-            {image[handAnimationStep]}
+            {image.map((img, count) => (
+              <img
+                key={img.key}
+                src={img.src}
+                style={{ ...img.style, display: count === handAnimationStep ? 'block' : 'none' }}
+              />
+            ))}
           </div>
         </Bubble>
 
