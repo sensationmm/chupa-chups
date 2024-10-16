@@ -16,9 +16,9 @@ import Button from 'src/components/Button/Button';
 import Layout from 'src/components/Layout/Layout';
 import QRCode from 'src/components/QRCode/QRCode';
 
-import Dinosaur from 'src/assets/images/avatar-dinosaur.jpg';
-import Elephant from 'src/assets/images/avatar-elephant.jpg';
-import Tiger from 'src/assets/images/avatar-tiger.jpg';
+import Dinosaur from 'src/assets/images/avatar-dinosaur.png';
+import Elephant from 'src/assets/images/avatar-elephant.png';
+import Tiger from 'src/assets/images/avatar-tiger.png';
 import Background1 from 'src/assets/images/BG1.jpg';
 import Background2 from 'src/assets/images/BG2.jpg';
 import Background3 from 'src/assets/images/BG3.jpg';
@@ -493,7 +493,29 @@ const PhotoBooth = () => {
           </Styled.Camera>
 
           <Styled.Options style={{ top: `${(webcamConstraints.width || 0) + 70}px` }}>
-            {[StepsEnum.SELECT_SCENE, StepsEnum.SELECT_FILTER].includes(stepNum) &&
+            {stepNum === StepsEnum.SELECT_SCENE &&
+              backgrounds?.map((bg, count) => (
+                <Styled.Option
+                  key={`background-option-${count}`}
+                  selected={selectedBackground === count}
+                  onClick={() => setSelectedBackground(count)}
+                >
+                  <img src={bg} alt={`Background ${count + 1}`} />
+                </Styled.Option>
+              ))}
+
+            {stepNum === StepsEnum.SELECT_FILTER &&
+              filters?.map((bg, count) => (
+                <div
+                  key={`filter-option-${count}`}
+                  // selected={selectedFilter === count}
+                  onClick={() => setSelectedFilter(count)}
+                >
+                  <img src={bg} alt={`Filter ${count + 1}`} />
+                </div>
+              ))}
+
+            {/* {[StepsEnum.SELECT_SCENE, StepsEnum.SELECT_FILTER].includes(stepNum) &&
               stepOptions[stepNum]?.options?.map((bg, count) => (
                 <Styled.Option
                   key={`${stepNum === StepsEnum.SELECT_SCENE ? 'background' : 'filter'}-option-${count}`}
@@ -502,7 +524,7 @@ const PhotoBooth = () => {
                 >
                   <img src={bg} alt={`${stepNum === StepsEnum.SELECT_SCENE ? 'Background' : 'Filter'} ${count + 1}`} />
                 </Styled.Option>
-              ))}
+              ))} */}
           </Styled.Options>
 
           {stepNum === StepsEnum.PHOTO_CAPTURE && (
