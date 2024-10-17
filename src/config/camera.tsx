@@ -1,7 +1,7 @@
 export const webcamConstraints = {
   facingMode: 'user',
   height: 850,
-  width: 1200,
+  width: 1500,
 };
 
 export const canvasConstraints = {

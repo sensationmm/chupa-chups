@@ -305,7 +305,7 @@ const PhotoBooth = () => {
 
       const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
       const posX = offsetX - landmark?.x * webcamConstraints.width;
-      const posY = (landmark?.y - 0.11) * webcamConstraints.height;
+      const posY = (landmark?.y - 0.07) * webcamConstraints.height;
       ctx.drawImage(jaw, posX, posY, imgDim.width * zoom, imgDim.height * zoom);
     }
   };
@@ -327,7 +327,7 @@ const PhotoBooth = () => {
 
   const drawFacialFilters = (landmarks: any) => {
     if (!ctx || !landmarks) return;
-    const zoom = landmarks.faceLandmarks?.[0]?.[6].z * -40;
+    const zoom = landmarks.faceLandmarks?.[0]?.[6].z * -50;
     drawHead(landmarks.faceLandmarks?.[0]?.[facemapPoints.head], zoom);
     drawJaw(landmarks.faceLandmarks?.[0]?.[facemapPoints.jaw], zoom);
     drawSnout(landmarks.faceLandmarks?.[0]?.[facemapPoints.snout], zoom);
