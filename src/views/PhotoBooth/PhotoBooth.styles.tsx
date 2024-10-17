@@ -2,7 +2,7 @@ import styled, { keyframes } from 'styled-components';
 
 import palette from 'src/colors';
 
-import { webcamConstraints } from 'src/config/camera';
+import { canvasConstraints, webcamConstraints } from 'src/config/camera';
 
 export const Container = styled.div`
   position: relative;
@@ -18,19 +18,35 @@ export const Intro = styled.div`
 
 export const Camera = styled.div`
   position: absolute;
-  width: ${webcamConstraints.width}px;
-  height: ${webcamConstraints.height}px;
+  width: ${canvasConstraints.width}px;
+  height: ${canvasConstraints.height}px;
   margin: 0 5%;
   display: block;
   border: 10px solid yellow;
   box-shadow: 10px 10px 0px ${palette.primary.contrast};
+  z-index: 1;
+
+  canvas {
+    position: absolute;
+    left: -${(webcamConstraints.width - canvasConstraints.width) / 2}px;
+  }
+`;
+
+export const KanvaContainer = styled.div`
+  position: absolute;
+  display: block;
+  width: ${canvasConstraints.width}px;
+  height: ${canvasConstraints.height}px;
+  overflow: hidden;
 `;
 
 export const Options = styled.div`
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-column-gap: 50px;
   justify-items: center;
+  z-index: 2;
 `;
 
 export const Option = styled.div<{ selected: boolean }>`
@@ -43,14 +59,17 @@ export const Option = styled.div<{ selected: boolean }>`
   overflow: hidden;
 
   img {
-    width: 100%;
+    width: 200%;
+    position: relative;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
   }
 `;
 
-export const Stickers = styled.div`
-  display: flex;
-  left: 0;
-  width: 100%;
+export const BadgesContainer = styled.div`
+  position: relative;
+  width: 100vw;
 `;
 
 export const ChupaIcon = styled.div`

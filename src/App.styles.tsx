@@ -16,6 +16,7 @@ export const GlobalStyles = createGlobalStyle`
     font-size: 67px;
     color: #fff;
     text-transform: uppercase;
+    overflow: hidden;
   }
 
   em {

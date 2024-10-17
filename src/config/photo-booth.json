@@ -1,6 +1,4 @@
 {
-  "backgroundImages": ["postcard1.png", "postcard2.png", "postcard3.png", "postcard4.png"],
-  "stickerImages": ["sticker1.png", "sticker2.png", "sticker3.png", "sticker4.png", "sticker5.png", "sticker6.png", "sticker7.png", "sticker8.png"],
   "uploadUrl": "https://3ehh1qz385.execute-api.eu-west-1.amazonaws.com/",
   "s3BucketUrl": "https://chupa-chups-selfie-experience-images.s3.eu-west-1.amazonaws.com/",
   "canvasSize": {
@@ -10,17 +8,5 @@
   "outputSize": {
     "width": 850,
     "height": 850
-  },
-  "imageBorderSize": {
-    "width": 870,
-    "height": 870
-  },
-  "imageBorderOffset": {
-    "x": 10,
-    "y": 10
-  },
-  "countdownTime": 5000,
-  "preloadAssets": ["/logo.png", "/welcome.png", "/backgrounds/postcard1.png", "/backgrounds/postcard2.png", "/backgrounds/postcard3.png", "/backgrounds/postcard4.png", "/stickers/sticker1.png", "/stickers/sticker2.png", "/stickers/sticker3.png", "/stickers/sticker4.png", "/stickers/sticker5.png", "/stickers/sticker6.png", "/stickers/sticker7.png", "/stickers/sticker8.png", "/previous.png", "/next.png", "/camera.svg", "/refresh.svg", "/frame.png", "/video.mp4"],
-  "idleTimeout": 30e3,
-  "promptBeforeIdle": 10e3
+  }
 }

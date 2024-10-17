@@ -3,7 +3,7 @@ import { Image as KonvaImage, Layer as KonvaLayer, Stage as KonvaStage } from 'r
 
 import palette from 'src/colors';
 
-import { webcamConstraints } from 'src/config/camera';
+import { canvasConstraints, webcamConstraints, webcamToCanvasConversion } from 'src/config/camera';
 import config from 'src/config/photo-booth.json';
 import { genUuid } from 'src/utils/genUuid';
 
@@ -17,6 +17,8 @@ import BadgeSpeechBubble from 'src/assets/images/badges/SPEECH-BUBBLE.png';
 import BadgeThumbsUp from 'src/assets/images/badges/THUMBS-UP.png';
 import BadgeWatermelon from 'src/assets/images/badges/WATERMELON.png';
 
+import * as Styled from './PhotoBooth.styles';
+
 type IBadges = {
   pictureData: string;
   saveCanvas: (data: string) => void;
@@ -26,15 +28,15 @@ type IBadges = {
 const Badges: FC<IBadges> = ({ pictureData, saveCanvas, selectedBackground }): JSX.Element => {
   const currentImageElem = useMemo<HTMLImageElement>(() => {
     const imageElem = new Image();
-    imageElem.src = selectedBackground;
+    imageElem.src = pictureData;
     imageElem.width = webcamConstraints.width;
-    imageElem.height = webcamConstraints.height;
+    imageElem.height = webcamConstraints.height * webcamToCanvasConversion;
     return imageElem;
   }, [selectedBackground]);
 
   const currentBackgroundElem = useMemo<HTMLImageElement>(() => {
     const imageElem = new Image();
-    imageElem.src = pictureData;
+    imageElem.src = selectedBackground;
     imageElem.width = webcamConstraints.width;
     imageElem.height = webcamConstraints.height;
     return imageElem;
@@ -59,6 +61,7 @@ const Badges: FC<IBadges> = ({ pictureData, saveCanvas, selectedBackground }): J
     setIsDragAndDrop(false);
     onComplete();
   };
+  const oversizeImageOffset = (webcamConstraints.width - canvasConstraints.width) / 2;
 
   const onComplete = async () => {
     const frameCanvas = document.createElement('canvas');
@@ -68,8 +71,8 @@ const Badges: FC<IBadges> = ({ pictureData, saveCanvas, selectedBackground }): J
     const frameCtx = frameCanvas.getContext('2d') as CanvasRenderingContext2D;
 
     const currentImageCanvas = document.createElement('canvas');
-    currentImageCanvas.width = webcamConstraints.width;
-    currentImageCanvas.height = webcamConstraints.height;
+    currentImageCanvas.width = canvasConstraints.width;
+    currentImageCanvas.height = canvasConstraints.height;
 
     const currentImageCtx = currentImageCanvas.getContext('2d') as CanvasRenderingContext2D;
 
@@ -104,8 +107,20 @@ const Badges: FC<IBadges> = ({ pictureData, saveCanvas, selectedBackground }): J
     frameCtx.fillStyle = palette.secondary.main;
     frameCtx.fillRect(40, 40, config.outputSize.width + 20, config.outputSize.height + 20);
 
-    frameCtx.drawImage(currentImageElem, 50, 50, config.outputSize.width, config.outputSize.height);
-    frameCtx.drawImage(currentBackgroundElem, 50, 50, config.outputSize.width, config.outputSize.height);
+    frameCtx.drawImage(
+      currentBackgroundElem,
+      oversizeImageOffset * -1 + 50,
+      50,
+      webcamConstraints.width,
+      webcamConstraints.height
+    );
+    frameCtx.drawImage(
+      currentImageElem,
+      oversizeImageOffset * -1 + 50,
+      50,
+      webcamConstraints.width,
+      webcamConstraints.height * webcamToCanvasConversion
+    );
     const layerChildren = stageRef.current.children[2].children;
 
     if (layerChildren.length) {
@@ -120,7 +135,7 @@ const Badges: FC<IBadges> = ({ pictureData, saveCanvas, selectedBackground }): J
             const y = child._lastPos?.y || child.attrs.y;
             currentImageCtx.drawImage(
               newStickerImage,
-              x * ratio,
+              oversizeImageOffset * -1 + x,
               y * ratio,
               currentSticker.width * ratio,
               currentSticker.height * ratio
@@ -150,32 +165,37 @@ const Badges: FC<IBadges> = ({ pictureData, saveCanvas, selectedBackground }): J
 
   return (
     <>
-      <div className='image-wrapper'>
+      <Styled.KanvaContainer>
         <KonvaStage
-          style={{ left: '0px', top: '0px' }}
+          style={{
+            left: `-${oversizeImageOffset}px`,
+            top: '0px',
+          }}
           width={webcamConstraints.width}
           height={webcamConstraints.height}
           ref={stageRef}
-          className='konva-stage'
           onClick={(e: any) => onCanvasClicked(e.currentTarget.pointerPos.x, e.currentTarget.pointerPos.y)}
           onTap={(e: any) => onCanvasClicked(e.currentTarget.pointerPos.x, e.currentTarget.pointerPos.y)}
         >
           <KonvaLayer>
-            <KonvaImage image={currentImageElem} />
+            <KonvaImage image={currentBackgroundElem} />
           </KonvaLayer>
           <KonvaLayer>
-            <KonvaImage image={currentBackgroundElem} />
+            <KonvaImage image={currentImageElem} />
           </KonvaLayer>
           <KonvaLayer>{stickersLayer}</KonvaLayer>
         </KonvaStage>
+      </Styled.KanvaContainer>
+
+      <div style={{ position: 'relative', top: canvasConstraints.height }}>
+        <Carousel
+          isDragAndDrop={isDragAndDrop}
+          dragImgRef={dragImgRef}
+          setIsDragAndDrop={setIsDragAndDrop}
+          handleDragEnd={handleDragEnd}
+          badges={[BadgeHola, BadgeLollipop, BadgeOK, BadgeSparkles, BadgeSpeechBubble, BadgeThumbsUp, BadgeWatermelon]}
+        />
       </div>
-      <Carousel
-        isDragAndDrop={isDragAndDrop}
-        dragImgRef={dragImgRef}
-        setIsDragAndDrop={setIsDragAndDrop}
-        handleDragEnd={handleDragEnd}
-        badges={[BadgeHola, BadgeLollipop, BadgeOK, BadgeSparkles, BadgeSpeechBubble, BadgeThumbsUp, BadgeWatermelon]}
-      />
     </>
   );
 };

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import { webcamConstraints } from 'src/config/camera';
+import { canvasConstraints } from 'src/config/camera';
 import { useFaceDetectionContext } from 'src/context/FaceDetectionContext';
 import drawOnCanvas from 'src/utils/canvas';
 import { loadModel } from 'src/utils/tensorflowModel';
@@ -42,13 +42,13 @@ const Main = () => {
 
   const [state, setState]: [stateType, Function] = useState(_init_state);
 
-  const zoom = 1.2;
-  const aspectRatio = webcamConstraints.width / webcamConstraints.height;
-  const canvasWidth = webcamConstraints.width * zoom;
-  const canvasHeight = webcamConstraints.height * (zoom * aspectRatio);
+  const zoom = 1;
+  const aspectRatio = canvasConstraints.width / canvasConstraints.height;
+  const canvasWidth = canvasConstraints.width * zoom;
+  const canvasHeight = canvasConstraints.height * (zoom * aspectRatio);
 
   const convertLocation = (loc: number, type: 'x' | 'y') => {
-    const adjustment = type === 'y' ? 90 : 100;
+    const adjustment = type === 'y' ? 90 : 90;
     return `${adjustment - parseFloat(loc.toFixed(2)) * 100}%`;
   };
 

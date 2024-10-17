@@ -2,8 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { FaceLandmarker, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3';
 import ReactGA from 'react-ga4';
 import { useNavigate } from 'react-router-dom';
+import { PuffLoader } from 'react-spinners';
 
-import { webcamConstraints } from 'src/config/camera';
+import palette from 'src/colors';
+
+import { canvasConstraints, webcamConstraints } from 'src/config/camera';
 import config from 'src/config/photo-booth.json';
 import { useFaceDetectionContext } from 'src/context/FaceDetectionContext';
 import { genUuid } from 'src/utils/genUuid';
@@ -11,7 +14,6 @@ import useNetworkStatus from 'src/utils/useNetworkStatus';
 
 import Button from 'src/components/Button/Button';
 import Layout from 'src/components/Layout/Layout';
-import Loader from 'src/components/Loader/Loader';
 import QRCode from 'src/components/QRCode/QRCode';
 
 import Dinosaur from 'src/assets/images/avatar-dinosaur.png';
@@ -325,7 +327,7 @@ const PhotoBooth = () => {
 
   const drawFacialFilters = (landmarks: any) => {
     if (!ctx || !landmarks) return;
-    const zoom = landmarks.faceLandmarks?.[0]?.[6].z * -30;
+    const zoom = landmarks.faceLandmarks?.[0]?.[6].z * -40;
     drawHead(landmarks.faceLandmarks?.[0]?.[facemapPoints.head], zoom);
     drawJaw(landmarks.faceLandmarks?.[0]?.[facemapPoints.jaw], zoom);
     drawSnout(landmarks.faceLandmarks?.[0]?.[facemapPoints.snout], zoom);
@@ -427,34 +429,44 @@ const PhotoBooth = () => {
           <Styled.Camera style={{ top: stepNum === StepsEnum.DOWNLOAD ? '170px' : undefined }}>
             {!cameraReady && !pictureCaptured && (
               <Styled.CameraLoader>
-                <Loader />
+                <PuffLoader size={200} color={palette.secondary.main} />
               </Styled.CameraLoader>
             )}
 
-            {stepNum <= StepsEnum.PHOTO_CAPTURE && (
-              <>
-                <canvas
-                  style={{ position: 'relative', top: 0, zIndex: 8 }}
-                  ref={canvasRef}
-                  width={webcamConstraints.width}
-                  height={webcamConstraints.width}
-                />
-
-                <img
-                  style={{
-                    display: cameraReady || pictureCaptured ? 'block' : 'none',
-                    position: 'absolute',
-                    top: 0,
-                    zIndex: 2,
-                  }}
-                  ref={imgRef}
-                  src={backgrounds[selectedBackground]}
-                  width={webcamConstraints.width}
-                  height={webcamConstraints.width}
-                  alt=''
-                />
-              </>
-            )}
+            <div
+              style={{
+                height: canvasConstraints.height,
+                overflow: 'hidden',
+                position: 'absolute',
+                top: 0,
+                width: canvasConstraints.width,
+                zIndex: 2,
+              }}
+            >
+              {stepNum <= StepsEnum.PHOTO_CAPTURE && (
+                <>
+                  <canvas
+                    style={{ position: 'relative', top: 0, zIndex: 8 }}
+                    ref={canvasRef}
+                    width={webcamConstraints.width}
+                    height={webcamConstraints.width}
+                  />
+                  <img
+                    style={{
+                      display: cameraReady || pictureCaptured ? 'block' : 'none',
+                      left: `-${(webcamConstraints.width - canvasConstraints.width) / 2}px`,
+                      position: 'absolute',
+                      top: 0,
+                    }}
+                    ref={imgRef}
+                    src={backgrounds[selectedBackground]}
+                    width={webcamConstraints.width}
+                    height={webcamConstraints.height}
+                    alt=''
+                  />
+                </>
+              )}
+            </div>
 
             {stepNum === StepsEnum.SELECT_BADGES && (
               <Badges
@@ -484,7 +496,7 @@ const PhotoBooth = () => {
             )}
           </Styled.Camera>
 
-          <Styled.Options style={{ top: `${(webcamConstraints.width || 0) + 70}px` }}>
+          <Styled.Options style={{ top: `${(canvasConstraints.width || 0) + 70}px` }}>
             {stepNum === StepsEnum.SELECT_SCENE &&
               backgrounds?.map((bg, count) => (
                 <Styled.Option
@@ -509,7 +521,7 @@ const PhotoBooth = () => {
           </Styled.Options>
 
           {stepNum === StepsEnum.PHOTO_CAPTURE && (
-            <Styled.Countdown style={{ top: `${(webcamConstraints.width || 0) + 70}px` }}>
+            <Styled.Countdown style={{ top: `${(canvasConstraints.width || 0) + 70}px` }}>
               <Styled.CountdownItem selected={takePictureCountdown === 3}>3</Styled.CountdownItem>
               <Styled.CountdownItem selected={takePictureCountdown === 2}>2</Styled.CountdownItem>
               <Styled.CountdownItem selected={takePictureCountdown === 1}>1</Styled.CountdownItem>
@@ -519,7 +531,7 @@ const PhotoBooth = () => {
           {stepNum === StepsEnum.SELECT_BADGES && <Styled.CameraFlash />}
 
           {!isOnline && stepNum === StepsEnum.DOWNLOAD && (
-            <Styled.ShowQRCode style={{ top: `${(webcamConstraints.width || 0) + 220}px` }}>
+            <Styled.ShowQRCode style={{ top: `${(canvasConstraints.width || 0) + 220}px` }}>
               <h2 style={{ textAlign: 'center' }}>
                 Experience Offline
                 <br />
@@ -529,20 +541,20 @@ const PhotoBooth = () => {
           )}
 
           {isOnline && saveFailed && stepNum === StepsEnum.DOWNLOAD && (
-            <div style={{ top: `${(webcamConstraints.width || 0) + 220}px` }}>
+            <div style={{ top: `${(canvasConstraints.width || 0) + 220}px` }}>
               <h2 style={{ textAlign: 'center' }}>Save Failed</h2>
               <Button onClick={retrySave} label='Retry' />
             </div>
           )}
 
           {!saveFailed && isOnline && stepNum === StepsEnum.DOWNLOAD && !pictureReady && (
-            <Styled.LoadingQRCode style={{ top: `${(webcamConstraints.width || 0) + 240}px` }}>
-              <Loader />
+            <Styled.LoadingQRCode style={{ top: `${(canvasConstraints.width || 0) + 240}px` }}>
+              <PuffLoader size={200} color={palette.secondary.main} />
             </Styled.LoadingQRCode>
           )}
 
           {!saveFailed && isOnline && stepNum === StepsEnum.DOWNLOAD && pictureReady && (
-            <Styled.ShowQRCode style={{ top: `${(webcamConstraints.width || 0) + 220}px` }}>
+            <Styled.ShowQRCode style={{ top: `${(canvasConstraints.width || 0) + 220}px` }}>
               <QRCode url={url} />
               <h2>
                 To download your <em>selfie</em>
