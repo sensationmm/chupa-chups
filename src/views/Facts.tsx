@@ -523,7 +523,7 @@ const Facts = () => {
       if (scrollPosition > slideOffsets[activeSlide]) {
         const newIndex = slideOffsets.findIndex((offset) => offset > scrollPosition);
         ReactGA.event({
-          action: `Scroll back`,
+          action: `Timeline Scroll back`,
           category: 'Timeline',
         });
         setActiveSlide(newIndex);
@@ -531,7 +531,7 @@ const Facts = () => {
         const newIndex = findLastIndex(slideOffsets, (offset) => offset < scrollPosition);
 
         ReactGA.event({
-          action: `Scroll forward`,
+          action: `Timeline Scroll forward`,
           category: 'Timeline',
         });
         setActiveSlide(newIndex + 1);
@@ -551,7 +551,7 @@ const Facts = () => {
 
   const prevSlide = () => {
     ReactGA.event({
-      action: `Previous slide`,
+      action: `Timeline Previous slide`,
       category: 'Timeline',
     });
     slideContainerRef.current?.scrollTo({ behavior: 'smooth', left: scrollToOffsets[activeSlide - 1] });
@@ -559,7 +559,7 @@ const Facts = () => {
 
   const nextSlide = () => {
     ReactGA.event({
-      action: `Next Slide`,
+      action: `Timeline Next Slide`,
       category: 'Timeline',
     });
     slideContainerRef.current?.scrollTo({ behavior: 'smooth', left: scrollToOffsets[activeSlide + 1] });

@@ -85,6 +85,7 @@ import Loader from './components/Loader/Loader';
 import { AnalyticsProvider } from './providers/AnalyticsProvider';
 import { FaceDetectionProvider } from './providers/FaceDetectionProvider';
 import { TimeoutProvider } from './providers/TimeoutProvider';
+import { sanitizePageName } from './utils/analytics';
 import useImagePreloader from './utils/useImagePreloader';
 import useNetworkStatus from './utils/useNetworkStatus';
 
@@ -176,7 +177,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    ReactGA.send({ hitType: 'pageview', page: location.pathname });
+    ReactGA.send({ hitType: 'pageview', page_title: sanitizePageName(location.pathname) });
   }, [location.pathname]);
 
   return (

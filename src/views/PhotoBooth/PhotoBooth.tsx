@@ -44,6 +44,8 @@ import { StepsEnum } from './steps';
 
 import { Results, SelfieSegmentation } from '@mediapipe/selfie_segmentation';
 
+const pages = ['Start', 'Background', 'Filter', 'Capture', 'Badges', 'Download'];
+
 const PhotoBooth = () => {
   const navigate = useNavigate();
   const { isOnline } = useNetworkStatus();
@@ -119,12 +121,7 @@ const PhotoBooth = () => {
   useEffect(() => {
     stepNum === StepsEnum.PHOTO_CAPTURE && takePicture();
     stepNum === StepsEnum.START && init(faceLandmarker);
-
-    ReactGA.event({
-      action: 'Next Step',
-      category: 'Photo Booth',
-      label: StepsEnum[stepNum].toString(),
-    });
+    stepNum !== 0 && ReactGA.send({ hitType: 'pageview', page_title: `Photo Booth ${pages[stepNum]}` });
   }, [stepNum]);
 
   useEffect(() => {
@@ -390,9 +387,8 @@ const PhotoBooth = () => {
       isOnline && savePhoto();
     } else {
       ReactGA.event({
-        action: 'Next Step',
+        action: 'Photo Booth Restart',
         category: 'Photo Booth',
-        label: 'RESTART',
       });
       setStepNum(StepsEnum.START);
       setTakePictureCountdown(3);
