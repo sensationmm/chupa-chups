@@ -107,7 +107,6 @@ const PhotoBooth = () => {
     if (takePictureCountdown === 0) {
       clearInterval(sendSegmentationInterval);
       clearInterval(takePictureInterval);
-      selfieSegmentation?.close();
       setCameraReady(false);
       setPictureCaptured(true);
 
@@ -120,7 +119,6 @@ const PhotoBooth = () => {
 
   useEffect(() => {
     stepNum === StepsEnum.PHOTO_CAPTURE && takePicture();
-    stepNum === StepsEnum.START && init(faceLandmarker);
     stepNum !== 0 && ReactGA.send({ hitType: 'pageview', page_title: `Photo Booth ${pages[stepNum]}` });
   }, [stepNum]);
 

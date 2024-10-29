@@ -12,10 +12,8 @@ export const endSession = (startTime: number, setStartTime: (val: number | undef
 };
 
 export const sanitizePageName = (url: string) => {
-  let name = url.substring(1);
-  name = name
-    .split('-')
-    .map((w) => w[0].toUpperCase() + w.substring(1))
-    .join(' ');
+  let name: string | Array<string> = url.substring(1);
+  name = name.split('-');
+  name.map((w) => (w.length > 0 ? w[0].toUpperCase() + w.substring(1) : '')).join(' ');
   return name;
 };
