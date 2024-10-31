@@ -100,6 +100,30 @@ const Badges: FC<IBadges> = ({ pictureData, saveCanvas, selectedBackground }): J
     };
     const Tagline = await getTagline();
 
+    const getFrameLeft = async (): Promise<HTMLImageElement> => {
+      return new Promise((resolve) => {
+        const image = new Image();
+        image.src = '/frame-left.jpg';
+        image.width = 160;
+        image.height = 160;
+        image.onload = (): void => resolve(image);
+        image.onerror = (): void => resolve(image);
+      });
+    };
+    const FrameLeft = await getFrameLeft();
+
+    const getFrameRight = async (): Promise<HTMLImageElement> => {
+      return new Promise((resolve) => {
+        const image = new Image();
+        image.src = '/frame-right.jpg';
+        image.width = 160;
+        image.height = 160;
+        image.onload = (): void => resolve(image);
+        image.onerror = (): void => resolve(image);
+      });
+    };
+    const FrameRight = await getFrameRight();
+
     frameCtx.fillStyle = palette.primary.main;
     frameCtx.fillRect(0, 0, config.canvasSize.width, config.canvasSize.height);
     frameCtx.fillStyle = palette.primary.contrast;
@@ -150,8 +174,10 @@ const Badges: FC<IBadges> = ({ pictureData, saveCanvas, selectedBackground }): J
 
     frameCtx.drawImage(currentImageCanvas, 50, 50, config.outputSize.width, config.outputSize.height);
 
-    frameCtx.drawImage(ChupaChupsIcon, config.canvasSize.width - 220, 20, 200, 200);
-    frameCtx.drawImage(Tagline, 106, config.outputSize.height - 80);
+    frameCtx.drawImage(Tagline, 106, config.outputSize.height - 58);
+    frameCtx.drawImage(FrameLeft, oversizeImageOffset * -1 + 50, 50);
+    frameCtx.drawImage(FrameRight, config.canvasSize.width - 49, 50);
+    frameCtx.drawImage(ChupaChupsIcon, config.canvasSize.width - 210, 20, 200, 200);
 
     saveCanvas(frameCanvas.toDataURL());
   };

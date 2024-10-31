@@ -48,7 +48,7 @@ export const Header = styled.div`
 export const Content = styled.div`
   margin-bottom: 30px;
   max-height: 70vh;
-  overflow: scroll;
+  overflow: auto;
 `;
 
 export const Actions = styled.div`

@@ -67,6 +67,26 @@ export const Option = styled.div<{ selected: boolean }>`
   }
 `;
 
+export const OptionFilter = styled.div<{ selected: boolean }>`
+  img {
+    position: relative;
+    z-index: 2;
+  }
+
+  &:after {
+    content: '';
+    width: 180px;
+    height: 200px;
+    background: ${(props) => (props.selected ? '#fff' : palette.primary.contrast)};
+    position: absolute;
+    top: 15px;
+    left: 50px;
+    border-radius: 50%;
+    z-index: 1;
+    transition: background linear 0.1s;
+  }
+`;
+
 export const BadgesContainer = styled.div`
   position: relative;
   width: 100vw;
@@ -76,15 +96,18 @@ export const ChupaIcon = styled.div`
   position: absolute;
   z-index: 10;
   top: -30px;
-  right: -60px;
+  right: -44px;
 `;
 
 export const Tagline = styled.h2`
   position: absolute;
   z-index: 10;
   width: 100%;
-  bottom: 0px;
+  bottom: 12px;
   text-align: center;
+  font-size: 68px;
+  font-weight: 400;
+  letter-spacing: 0;
 `;
 
 export const CameraLoader = styled.div`

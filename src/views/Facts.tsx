@@ -63,7 +63,7 @@ const slides = [
   {
     images: [
       { img: Slide1ChupaHead, right: '-100px', top: '-30px' },
-      { img: Slide1Frame, right: '-220px', top: '30%' },
+      { img: Slide1Frame, right: '-190px', top: '30%' },
       { bottom: '130px', img: Slide1Arrow, right: '140px' },
     ],
     size: PanelSizes.REGULAR,

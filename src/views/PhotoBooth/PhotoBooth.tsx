@@ -182,6 +182,7 @@ const PhotoBooth = () => {
 
   const init = (facelandmarker: any): void => {
     try {
+      selfieSegmentation?.close();
       selfieSegmentation = new SelfieSegmentation({
         locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`,
       });
@@ -223,7 +224,7 @@ const PhotoBooth = () => {
 
       sendSegmentationInterval = setInterval(sendToSegmentation, 100);
     } catch (error) {
-      console.log(error);
+      console.log('memory error', error);
     }
   };
 
@@ -484,7 +485,7 @@ const PhotoBooth = () => {
                   <Icon />
                 </Styled.ChupaIcon>
                 <Styled.Tagline>
-                  Having <em>fun</em> in <em>BCN</em>
+                  <em>fun</em> in <em>Barcelona</em>
                 </Styled.Tagline>
               </>
             )}
@@ -504,13 +505,13 @@ const PhotoBooth = () => {
 
             {stepNum === StepsEnum.SELECT_FILTER &&
               filters?.map((bg, count) => (
-                <div
+                <Styled.OptionFilter
                   key={`filter-option-${count}`}
-                  // selected={selectedFilter === count}
+                  selected={selectedFilter === count}
                   onClick={() => setSelectedFilter(count)}
                 >
                   <img src={bg} alt={`Filter ${count + 1}`} />
-                </div>
+                </Styled.OptionFilter>
               ))}
           </Styled.Options>
 

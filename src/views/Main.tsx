@@ -83,7 +83,7 @@ const Main = () => {
       return window.cancelAnimationFrame(animationFrameId); // Moved from after render??
     };
     render();
-  }, [canvasRef, webcamRef, boundingBox, state, originalLocation]);
+  }, [boundingBox]);
 
   useEffect(() => {
     if (!state.isModelSet) {
