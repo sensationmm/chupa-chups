@@ -323,7 +323,7 @@ const PhotoBooth = () => {
 
   const drawFacialFilters = (landmarks: any) => {
     if (!ctx || !landmarks) return;
-    const zoom = landmarks.faceLandmarks?.[0]?.[6].z * -50;
+    const zoom = landmarks.faceLandmarks?.[0]?.[195].z * -30;
     drawHead(landmarks.faceLandmarks?.[0]?.[facemapPoints.head], zoom);
     drawJaw(landmarks.faceLandmarks?.[0]?.[facemapPoints.jaw], zoom);
     drawSnout(landmarks.faceLandmarks?.[0]?.[facemapPoints.snout], zoom);
