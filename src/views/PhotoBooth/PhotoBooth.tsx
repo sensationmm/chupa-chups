@@ -549,12 +549,18 @@ const PhotoBooth = () => {
           )}
 
           {!saveFailed && isOnline && stepNum === StepsEnum.DOWNLOAD && pictureReady && (
-            <Styled.ShowQRCode style={{ top: `${(canvasConstraints.width || 0) + 220}px` }}>
-              <QRCode url={url} />
-              <h2>
-                To download your <em>selfie</em>
-              </h2>
-            </Styled.ShowQRCode>
+            <Styled.ShowQRCodeContainer style={{ top: `${(canvasConstraints.width || 0) + 180}px` }}>
+              <Styled.ShowQRCode>
+                <QRCode url={url} />
+                <h2>
+                  To download your <em>selfie</em>
+                </h2>
+              </Styled.ShowQRCode>
+              <p>
+                Your selfie is not stored and will be deleted at the end of your session. <br />
+                For more information tap the (i)
+              </p>
+            </Styled.ShowQRCodeContainer>
           )}
         </Styled.Container>
       )}

@@ -180,6 +180,12 @@ export const ShowQRCode = styled.div`
   }
 `;
 
+export const ShowQRCodeContainer = styled.div`
+  p {
+    font-size: 22px;
+  }
+`;
+
 export const Mask = styled.div`
   position: fixed;
   top: 0;
