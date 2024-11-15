@@ -68,7 +68,7 @@ const Layout: FC<ILayout> = ({
       <Styled.Content>{children}</Styled.Content>
 
       {(actionPrimary || actionSecondary) && (
-        <Styled.Actions style={{ opacity: hideHeader ? 0 : 1 }} hastitle={title || ''}>
+        <Styled.Actions style={{ opacity: hideHeader ? 0 : 1 }} $hastitle={title || ''}>
           {actionSecondary && (
             <div>
               <Button type='tertiary' label='<<<' onClick={!hideHeader ? actionSecondary : () => null} />

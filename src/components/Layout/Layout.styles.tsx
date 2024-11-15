@@ -31,10 +31,10 @@ export const Content = styled.div`
   height: 100%;
 `;
 
-export const Actions = styled.div<{ hastitle: string }>`
+export const Actions = styled.div<{ $hastitle: string }>`
   width: 100%;
   display: grid;
-  grid-template-columns: ${(props) => (props.hastitle !== '' ? 'repeat(3,1fr)' : '2fr 5fr')};
+  grid-template-columns: ${(props) => (props.$hastitle !== '' ? 'repeat(3,1fr)' : '2fr 5fr')};
   grid-column-gap: 80px;
   align-items: center;
 

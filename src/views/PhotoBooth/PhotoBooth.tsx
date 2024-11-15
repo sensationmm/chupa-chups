@@ -389,9 +389,7 @@ const PhotoBooth = () => {
         action: 'Photo Booth Restart',
         category: 'Photo Booth',
       });
-      setStepNum(StepsEnum.START);
-      setTakePictureCountdown(3);
-      init(faceLandmarker);
+      location.reload();
     }
   };
 
