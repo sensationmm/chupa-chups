@@ -63,7 +63,7 @@ const Main = () => {
       setLocation(originalLocation);
     };
 
-    const context = canvasRef.current?.getContext('2d') as CanvasRenderingContext2D;
+    const context = canvasRef.current?.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D;
     let animationFrameId: number;
     const render = () => {
       const predictedEmotion = drawOnCanvas(
