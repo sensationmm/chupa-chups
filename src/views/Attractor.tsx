@@ -37,14 +37,14 @@ const Attractor = () => {
         <Popup
           title={
             <>
-              Are you <em>13</em> years or older?
+              Are you <em>14</em> years or older?
             </>
           }
           actionPrimary={onStart}
           actionSecondary={declineVerification}
         >
           <p>
-            Curious why we ask this? Chupa Chups does not target children under the age of 13 in any marketing
+            Curious why we ask this? Chupa Chups does not target children under the age of 14 in any marketing
             activities.
           </p>
         </Popup>
