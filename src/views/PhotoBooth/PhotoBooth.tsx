@@ -172,7 +172,7 @@ const PhotoBooth = () => {
         delegate: 'GPU',
         modelAssetPath: `https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task`,
       },
-      numFaces: 1,
+      numFaces: 3,
       outputFaceBlendshapes: true,
       runningMode: 'VIDEO',
     });
@@ -242,14 +242,14 @@ const PhotoBooth = () => {
     ctx.restore();
   };
 
-  const drawEarLeft = (landmark: any, zoom: number) => {
+  const drawEarLeft = (landmark: any, zoom: number, personCount: number) => {
     const imgDim = {
       height: 100,
       width: 154,
     };
 
     if (faces[selectedFilter].earLeft !== '') {
-      const snout = document.getElementById(faces[selectedFilter].earLeft) as CanvasImageSource;
+      const snout = document.getElementById(`${faces[selectedFilter].earLeft}${personCount}`) as CanvasImageSource;
 
       const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
       const posX = offsetX - (landmark?.x * webcamConstraints.width + 30 * zoom);
@@ -258,14 +258,14 @@ const PhotoBooth = () => {
     }
   };
 
-  const drawEarRight = (landmark: any, zoom: number) => {
+  const drawEarRight = (landmark: any, zoom: number, personCount: number) => {
     const imgDim = {
       height: 100,
       width: 154,
     };
 
     if (faces[selectedFilter].earRight !== '') {
-      const snout = document.getElementById(faces[selectedFilter].earRight) as CanvasImageSource;
+      const snout = document.getElementById(`${faces[selectedFilter].earRight}${personCount}`) as CanvasImageSource;
 
       const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
       const posX = offsetX - landmark?.x * webcamConstraints.width + 30 * zoom;
@@ -274,14 +274,14 @@ const PhotoBooth = () => {
     }
   };
 
-  const drawSnout = (landmark: any, zoom: number) => {
+  const drawSnout = (landmark: any, zoom: number, personCount: number) => {
     const imgDim = {
       height: 351,
       width: 230,
     };
 
     if (faces[selectedFilter].snout !== '') {
-      const snout = document.getElementById(faces[selectedFilter].snout) as CanvasImageSource;
+      const snout = document.getElementById(`${faces[selectedFilter].snout}${personCount}`) as CanvasImageSource;
 
       const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
       const posX = offsetX - landmark?.x * webcamConstraints.width;
@@ -290,14 +290,14 @@ const PhotoBooth = () => {
     }
   };
 
-  const drawJaw = (landmark: any, zoom: number) => {
+  const drawJaw = (landmark: any, zoom: number, personCount: number) => {
     const imgDim = {
       height: 229,
       width: 172,
     };
 
     if (faces[selectedFilter].jaw !== '') {
-      const jaw = document.getElementById(faces[selectedFilter].jaw) as CanvasImageSource;
+      const jaw = document.getElementById(`${faces[selectedFilter].jaw}${personCount}`) as CanvasImageSource;
 
       const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
       const posX = offsetX - landmark?.x * webcamConstraints.width;
@@ -306,13 +306,13 @@ const PhotoBooth = () => {
     }
   };
 
-  const drawHead = (landmark: any, zoom: number) => {
+  const drawHead = (landmark: any, zoom: number, personCount: number) => {
     const imgDim = {
       height: 500,
       width: 534,
     };
     if (faces[selectedFilter].head !== '') {
-      const jaw = document.getElementById(faces[selectedFilter].head) as CanvasImageSource;
+      const jaw = document.getElementById(`${faces[selectedFilter].head}${personCount}`) as CanvasImageSource;
 
       const offsetX = webcamConstraints.width - (imgDim.width / 2) * zoom;
       const posX = offsetX - landmark?.x * webcamConstraints.width;
@@ -323,12 +323,16 @@ const PhotoBooth = () => {
 
   const drawFacialFilters = (landmarks: any) => {
     if (!ctx || !landmarks) return;
-    const zoom = landmarks.faceLandmarks?.[0]?.[195].z * -30;
-    drawHead(landmarks.faceLandmarks?.[0]?.[facemapPoints.head], zoom);
-    drawJaw(landmarks.faceLandmarks?.[0]?.[facemapPoints.jaw], zoom);
-    drawSnout(landmarks.faceLandmarks?.[0]?.[facemapPoints.snout], zoom);
-    drawEarLeft(landmarks.faceLandmarks?.[0]?.[facemapPoints.earLeft], zoom);
-    drawEarRight(landmarks.faceLandmarks?.[0]?.[facemapPoints.earRight], zoom);
+
+    landmarks.faceLandmarks.forEach((detectedFace: any, count: number) => {
+      const zoom = detectedFace[195].z * -30;
+      const personCount = count + 1;
+      drawHead(detectedFace[facemapPoints.head], zoom, personCount);
+      drawJaw(detectedFace[facemapPoints.jaw], zoom, personCount);
+      drawSnout(detectedFace[facemapPoints.snout], zoom, personCount);
+      drawEarLeft(detectedFace[facemapPoints.earLeft], zoom, personCount);
+      drawEarRight(detectedFace[facemapPoints.earRight], zoom, personCount);
+    });
   };
 
   const takePicture = () => {
@@ -562,20 +566,45 @@ const PhotoBooth = () => {
           )}
         </Styled.Container>
       )}
-      <Styled.FilterImage src={SnoutElephant} id={'SnoutElephant'} />
-      <Styled.FilterImage src={HeadElephant} id='HeadElephant' />
-      <Styled.FilterImage src={EarLeftElephant} id='EarLeftElephant' />
-      <Styled.FilterImage src={EarRightElephant} id='EarRightElephant' />
 
-      <Styled.FilterImage src={SnoutDinosaur} id={'SnoutDinosaur'} />
-      <Styled.FilterImage src={JawDinosaur} id='JawDinosaur' />
-      <Styled.FilterImage src={EarLeftDinosaur} id='EarLeftDinosaur' />
-      <Styled.FilterImage src={EarRightDinosaur} id='EarRightDinosaur' />
-      <Styled.FilterImage src={HeadDinosaur} id='HeadDinosaur' />
+      <Styled.FilterImage src={SnoutElephant} id='SnoutElephant1' />
+      <Styled.FilterImage src={HeadElephant} id='HeadElephant1' />
+      <Styled.FilterImage src={EarLeftElephant} id='EarLeftElephant1' />
+      <Styled.FilterImage src={EarRightElephant} id='EarRightElephant1' />
+      <Styled.FilterImage src={SnoutDinosaur} id='SnoutDinosaur1' />
+      <Styled.FilterImage src={JawDinosaur} id='JawDinosaur1' />
+      <Styled.FilterImage src={EarLeftDinosaur} id='EarLeftDinosaur1' />
+      <Styled.FilterImage src={EarRightDinosaur} id='EarRightDinosaur1' />
+      <Styled.FilterImage src={HeadDinosaur} id='HeadDinosaur1' />
+      <Styled.FilterImage src={JawTiger} id='JawTiger1' />
+      <Styled.FilterImage src={SnoutTiger} id='SnoutTiger1' />
+      <Styled.FilterImage src={HeadTiger} id='HeadTiger1' />
 
-      <Styled.FilterImage src={JawTiger} id='JawTiger' />
-      <Styled.FilterImage src={SnoutTiger} id={'SnoutTiger'} />
-      <Styled.FilterImage src={HeadTiger} id='HeadTiger' />
+      <Styled.FilterImage src={SnoutElephant} id='SnoutElephant2' />
+      <Styled.FilterImage src={HeadElephant} id='HeadElephant2' />
+      <Styled.FilterImage src={EarLeftElephant} id='EarLeftElephant2' />
+      <Styled.FilterImage src={EarRightElephant} id='EarRightElephant2' />
+      <Styled.FilterImage src={SnoutDinosaur} id='SnoutDinosaur2' />
+      <Styled.FilterImage src={JawDinosaur} id='JawDinosaur2' />
+      <Styled.FilterImage src={EarLeftDinosaur} id='EarLeftDinosaur2' />
+      <Styled.FilterImage src={EarRightDinosaur} id='EarRightDinosaur2' />
+      <Styled.FilterImage src={HeadDinosaur} id='HeadDinosaur2' />
+      <Styled.FilterImage src={JawTiger} id='JawTiger2' />
+      <Styled.FilterImage src={SnoutTiger} id='SnoutTiger2' />
+      <Styled.FilterImage src={HeadTiger} id='HeadTiger2' />
+
+      <Styled.FilterImage src={SnoutElephant} id='SnoutElephant3' />
+      <Styled.FilterImage src={HeadElephant} id='HeadElephant3' />
+      <Styled.FilterImage src={EarLeftElephant} id='EarLeftElephant3' />
+      <Styled.FilterImage src={EarRightElephant} id='EarRightElephant3' />
+      <Styled.FilterImage src={SnoutDinosaur} id='SnoutDinosaur3' />
+      <Styled.FilterImage src={JawDinosaur} id='JawDinosaur3' />
+      <Styled.FilterImage src={EarLeftDinosaur} id='EarLeftDinosaur3' />
+      <Styled.FilterImage src={EarRightDinosaur} id='EarRightDinosaur3' />
+      <Styled.FilterImage src={HeadDinosaur} id='HeadDinosaur3' />
+      <Styled.FilterImage src={JawTiger} id='JawTiger3' />
+      <Styled.FilterImage src={SnoutTiger} id='SnoutTiger3' />
+      <Styled.FilterImage src={HeadTiger} id='HeadTiger3' />
     </Layout>
   );
 };
