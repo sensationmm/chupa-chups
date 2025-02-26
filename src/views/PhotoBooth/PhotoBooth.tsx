@@ -41,7 +41,7 @@ import * as Styled from './PhotoBooth.styles';
 import { StepsEnum } from './steps';
 
 import { Results, SelfieSegmentation } from '@mediapipe/selfie_segmentation';
-import { put } from '@vercel/blob';
+import { del, put } from '@vercel/blob';
 
 const pages = ['Start', 'Background', 'Filter', 'Capture', 'Badges', 'Download'];
 
@@ -86,8 +86,18 @@ const PhotoBooth = () => {
     []
   );
 
+  const deleteSelfie = async (selfieUrl: string) => {
+    if (selfieUrl !== '') {
+      await del(selfieUrl, { token: process.env.REACT_APP_BLOB_READ_WRITE_TOKEN });
+    }
+  };
+
   useEffect(() => {
     !faceLandmarker && createFaceLandmarker();
+
+    return () => {
+      deleteSelfie(url);
+    };
   }, []);
 
   useEffect(() => {
@@ -375,13 +385,15 @@ const PhotoBooth = () => {
     }
   };
 
-  const onNextStep = () => {
+  const onNextStep = async () => {
     if (stepNum < 4) {
       setStepNum(stepNum + 1);
     } else if (stepNum === 4) {
       setStepNum(stepNum + 1);
       isOnline && savePhoto();
     } else {
+      await deleteSelfie(url);
+      setUrl('');
       ReactGA.event({
         action: 'Photo Booth Restart',
         category: 'Photo Booth',
