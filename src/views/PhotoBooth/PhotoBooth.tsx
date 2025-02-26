@@ -94,11 +94,13 @@ const PhotoBooth = () => {
 
   useEffect(() => {
     !faceLandmarker && createFaceLandmarker();
+  }, []);
 
+  useEffect(() => {
     return () => {
       deleteSelfie(url);
     };
-  }, []);
+  }, [url]);
 
   useEffect(() => {
     if (webcamRef?.current && stepNum > 0 && stepNum < 4 && faceLandmarker) {
