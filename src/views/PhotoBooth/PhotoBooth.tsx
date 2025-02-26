@@ -7,9 +7,7 @@ import { PuffLoader } from 'react-spinners';
 import palette from 'src/colors';
 
 import { canvasConstraints, webcamConstraints } from 'src/config/camera';
-import config from 'src/config/photo-booth.json';
 import { useFaceDetectionContext } from 'src/context/FaceDetectionContext';
-import { genUuid } from 'src/utils/genUuid';
 import useNetworkStatus from 'src/utils/useNetworkStatus';
 
 import Button from 'src/components/Button/Button';
@@ -43,6 +41,7 @@ import * as Styled from './PhotoBooth.styles';
 import { StepsEnum } from './steps';
 
 import { Results, SelfieSegmentation } from '@mediapipe/selfie_segmentation';
+import { put } from '@vercel/blob';
 
 const pages = ['Start', 'Background', 'Filter', 'Capture', 'Badges', 'Download'];
 
@@ -62,7 +61,7 @@ const PhotoBooth = () => {
   const [faceLandmarker, setFaceLandmarker] = useState<any>(null!);
 
   const [pictureData, setPictureData] = useState<string>('');
-  const [finalSelfieData, setFinalSelfieData] = useState<string>('');
+  const [finalSelfieData, setFinalSelfieData] = useState<HTMLCanvasElement>();
   const [pictureCaptured, setPictureCaptured] = useState<boolean>(false);
   const [pictureReady, setPictureReady] = useState<boolean>(false);
   const [saveFailed, setSaveFailed] = useState<boolean>(false);
@@ -342,33 +341,27 @@ const PhotoBooth = () => {
     );
   };
 
-  const savePhoto = () => {
+  const savePhoto = async () => {
     setSaveFailed(false);
-    const uuid = genUuid();
-    setUrl(config.s3BucketUrl + uuid + '.png');
 
-    fetch(config.uploadUrl, {
-      body: JSON.stringify({
-        bucketName: 'chupa-chups-selfie-experience-images',
-        format: 'png',
-        imageBase64: finalSelfieData,
-        uuid,
-      }),
-      cache: 'no-cache',
-      headers: {
-        Accept: 'application/json',
-      },
-      method: 'POST',
-    })
-      .then((response) => {
-        setPictureReady(true);
-        return response.json();
-      })
-      .then(console.log)
-      .catch((e) => {
-        console.error(e);
-        setSaveFailed(true);
+    try {
+      const canvasBlob = await new Promise((resolve) => {
+        finalSelfieData?.toBlob(resolve, 'image/jpeg');
       });
+
+      const blob = await put('selfie.png', canvasBlob as Blob, {
+        access: 'public',
+        token: process.env.REACT_APP_BLOB_READ_WRITE_TOKEN,
+      });
+
+      setUrl(blob.url);
+
+      setPictureReady(true);
+      return blob;
+    } catch (e) {
+      console.error(e);
+      setSaveFailed(true);
+    }
   };
 
   const onPrevStep = () => {
@@ -475,7 +468,7 @@ const PhotoBooth = () => {
 
             {stepNum === StepsEnum.DOWNLOAD && (
               <img
-                src={finalSelfieData}
+                src={finalSelfieData?.toDataURL()}
                 style={{ left: '-50px', position: 'absolute', top: '-50px' }}
                 alt='Having Fun in BCN'
               />

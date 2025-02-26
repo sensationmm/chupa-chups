@@ -21,7 +21,7 @@ import * as Styled from './PhotoBooth.styles';
 
 type IBadges = {
   pictureData: string;
-  saveCanvas: (data: string) => void;
+  saveCanvas: (data: HTMLCanvasElement) => void;
   selectedBackground: string;
 };
 
@@ -179,7 +179,7 @@ const Badges: FC<IBadges> = ({ pictureData, saveCanvas, selectedBackground }): J
     frameCtx.drawImage(FrameRight, config.canvasSize.width - 49, 50);
     frameCtx.drawImage(ChupaChupsIcon, config.canvasSize.width - 210, 20, 200, 200);
 
-    saveCanvas(frameCanvas.toDataURL());
+    saveCanvas(frameCanvas);
   };
 
   const handleDragEnd = (x: number, y: number, width: number, height: number): void => {
