@@ -2,7 +2,7 @@ const CACHE_NAME = 'my-app-cache-v1';
 const urlsToCache = [
   '/',
   '/index.html',
-  '/static/js/main.b7f6abc5.js',
+  '/static/js/main.hashvalue.js',
   // Add other assets to cache
   // '/frame-right.jpg',
   // '/frame-left.jpg',
