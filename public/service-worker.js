@@ -2,8 +2,7 @@ const CACHE_NAME = 'my-app-cache-v1';
 const urlsToCache = [
   '/',
   '/index.html',
-  '/static/js/main.chunk.js',
-  '/static/css/main.chunk.css',
+  '/static/js/main.783503bd.js',
   // Add other assets to cache
   '/frame-right.jpg',
   '/frame-left.jpg',
