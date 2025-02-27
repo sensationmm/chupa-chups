@@ -7,7 +7,6 @@ const urlsToCache = [
   '/frame-right.jpg',
   '/frame-left.jpg',
   '/chupa-chups-icon.png',
-  '/static/media/*'
 ];
 
 self.addEventListener('install', event => {
