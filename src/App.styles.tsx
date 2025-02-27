@@ -58,7 +58,7 @@ export const GlobalStyles = createGlobalStyle`
     font-size: 90px;
   }
 
-  p {
+  p,ul {
     font-family: Helvetica, sans-serif;
     text-transform: none;
     font-size: 50px;
