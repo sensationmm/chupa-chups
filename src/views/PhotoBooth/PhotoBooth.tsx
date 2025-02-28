@@ -405,6 +405,7 @@ const PhotoBooth = () => {
         category: 'Photo Booth',
       });
       setStepNum(0);
+      setTakePictureCountdown(3);
     }
   };
 
