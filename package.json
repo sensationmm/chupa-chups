@@ -34,9 +34,10 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "build": "react-scripts build && npm run build-sw",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "build-sw": "node ./sw-build.js"
   },
   "eslintConfig": {
     "extends": [
@@ -63,6 +64,7 @@
     "@types/node": "^16.18.108",
     "@types/ramda": "^0.30.2",
     "@types/react": "^18.3.5",
-    "@types/react-dom": "^18.3.0"
+    "@types/react-dom": "^18.3.0",
+    "workbox-build": "^7.3.0"
   }
 }
