@@ -3,7 +3,7 @@ import ReactGA from 'react-ga4';
 import { useNavigate } from 'react-router-dom';
 
 import GamesConfig from 'src/config/games.json';
-import useNetworkStatus from 'src/utils/useNetworkStatus';
+import { useOnlineContext } from 'src/context/OnlineContext';
 
 import Button from 'src/components/Button/Button';
 import Layout from 'src/components/Layout/Layout';
@@ -21,7 +21,7 @@ enum GameType {
 }
 const Games = () => {
   const navigate = useNavigate();
-  const { isOnline } = useNetworkStatus();
+  const { isOnline } = useOnlineContext();
 
   const [showGame, setShowGame] = useState<GameType>(null!);
 

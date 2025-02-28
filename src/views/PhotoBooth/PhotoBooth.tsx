@@ -8,7 +8,7 @@ import palette from 'src/colors';
 
 import { canvasConstraints, webcamConstraints } from 'src/config/camera';
 import { useFaceDetectionContext } from 'src/context/FaceDetectionContext';
-import useNetworkStatus from 'src/utils/useNetworkStatus';
+import { useOnlineContext } from 'src/context/OnlineContext';
 
 import Button from 'src/components/Button/Button';
 import Layout from 'src/components/Layout/Layout';
@@ -47,7 +47,7 @@ const pages = ['Start', 'Background', 'Filter', 'Capture', 'Badges', 'Download']
 
 const PhotoBooth = () => {
   const navigate = useNavigate();
-  const { isOnline } = useNetworkStatus();
+  const { isOnline } = useOnlineContext();
 
   const canvasRef = useRef<HTMLCanvasElement>(null!);
   const imgRef = useRef<HTMLImageElement>(null!);
@@ -404,7 +404,7 @@ const PhotoBooth = () => {
         action: 'Photo Booth Restart',
         category: 'Photo Booth',
       });
-      location.reload();
+      setStepNum(0);
     }
   };
 

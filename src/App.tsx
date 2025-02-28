@@ -84,6 +84,7 @@ import Camera from './components/Camera/Camera';
 import Loader from './components/Loader/Loader';
 import { AnalyticsProvider } from './providers/AnalyticsProvider';
 import { FaceDetectionProvider } from './providers/FaceDetectionProvider';
+import { OnlineProvider } from './providers/OnlineProvider';
 import { TimeoutProvider } from './providers/TimeoutProvider';
 import { sanitizePageName } from './utils/analytics';
 import useImagePreloader from './utils/useImagePreloader';
@@ -189,7 +190,9 @@ function App() {
             <FaceDetectionProvider>
               <Camera /> {/* TODO: load this only on required photobooth pages */}
               {!imagesPreloaded && <Loader />}
-              <Outlet />
+              <OnlineProvider>
+                <Outlet />
+              </OnlineProvider>
               {!isOnline && (
                 <Styled.WifiIndicator>
                   <IconWifiOff />
