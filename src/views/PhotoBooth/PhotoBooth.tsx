@@ -87,7 +87,7 @@ const PhotoBooth = () => {
   );
 
   const deleteSelfie = async (selfieUrl: string) => {
-    if (selfieUrl !== '') {
+    if (selfieUrl !== '' && isOnline) {
       await del(selfieUrl, { token: process.env.REACT_APP_BLOB_READ_WRITE_TOKEN });
     }
   };
@@ -361,6 +361,10 @@ const PhotoBooth = () => {
         finalSelfieData?.toBlob(resolve, 'image/jpeg');
       });
 
+      if (!isOnline) {
+        setSaveFailed(true);
+      }
+
       const blob = await put('selfie.png', canvasBlob as Blob, {
         access: 'public',
         token: process.env.REACT_APP_BLOB_READ_WRITE_TOKEN,
@@ -394,7 +398,7 @@ const PhotoBooth = () => {
       setStepNum(stepNum + 1);
       isOnline && savePhoto();
     } else {
-      await deleteSelfie(url);
+      deleteSelfie(url);
       setUrl('');
       ReactGA.event({
         action: 'Photo Booth Restart',
