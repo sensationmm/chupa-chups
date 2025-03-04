@@ -59,7 +59,7 @@ export function TimeoutProvider({ children }: ITimeoutProvider) {
     if (stillThereCountdown === 0) {
       startTime && endSession(startTime, setStartTime);
       clearIdle();
-      navigate('/');
+      window.location.href = '/';
     }
   }, [navigate, stillThereCountdown]);
 
