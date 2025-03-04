@@ -180,7 +180,7 @@ const PhotoBooth = () => {
     );
     const result = await FaceLandmarker.createFromOptions(filesetResolver, {
       baseOptions: {
-        delegate: 'GPU',
+        delegate: 'CPU',
         modelAssetPath: `https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task`,
       },
       numFaces: 3,
