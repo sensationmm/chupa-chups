@@ -7,6 +7,7 @@ import Dinosaur from 'src/assets/images/avatar-dinosaur.png';
 import Elephant from 'src/assets/images/avatar-elephant.png';
 import Tiger from 'src/assets/images/avatar-tiger.png';
 import BadgeHola from 'src/assets/images/badges/HOLA.png';
+import BadgeLogo from 'src/assets/images/badges/LOGO.png';
 import BadgeLollipop from 'src/assets/images/badges/LOLLIPOP.png';
 import BadgeOK from 'src/assets/images/badges/OK.png';
 import BadgeSparkles from 'src/assets/images/badges/SPARKLES.png';
@@ -117,6 +118,7 @@ const preloadList = [
   SnoutElephant,
   SnoutTiger,
   BadgeHola,
+  BadgeLogo,
   BadgeLollipop,
   BadgeOK,
   BadgeSparkles,

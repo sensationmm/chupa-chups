@@ -10,6 +10,7 @@ import { genUuid } from 'src/utils/genUuid';
 import Carousel from 'src/components/Carousel/Carousel';
 
 import BadgeHola from 'src/assets/images/badges/HOLA.png';
+import BadgeLogo from 'src/assets/images/badges/LOGO.png';
 import BadgeLollipop from 'src/assets/images/badges/LOLLIPOP.png';
 import BadgeOK from 'src/assets/images/badges/OK.png';
 import BadgeSparkles from 'src/assets/images/badges/SPARKLES.png';
@@ -219,7 +220,16 @@ const Badges: FC<IBadges> = ({ pictureData, saveCanvas, selectedBackground }): J
           dragImgRef={dragImgRef}
           setIsDragAndDrop={setIsDragAndDrop}
           handleDragEnd={handleDragEnd}
-          badges={[BadgeHola, BadgeLollipop, BadgeOK, BadgeSparkles, BadgeSpeechBubble, BadgeThumbsUp, BadgeWatermelon]}
+          badges={[
+            BadgeLogo,
+            BadgeHola,
+            BadgeLollipop,
+            BadgeOK,
+            BadgeSparkles,
+            BadgeSpeechBubble,
+            BadgeThumbsUp,
+            BadgeWatermelon,
+          ]}
         />
       </div>
     </>
