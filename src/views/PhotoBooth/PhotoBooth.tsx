@@ -373,6 +373,11 @@ const PhotoBooth = () => {
       setUrl(blob.url);
 
       setPictureReady(true);
+
+      ReactGA.event({
+        action: 'Selfie Captured',
+        category: 'Photo Booth',
+      });
       return blob;
     } catch (e) {
       console.error(e);

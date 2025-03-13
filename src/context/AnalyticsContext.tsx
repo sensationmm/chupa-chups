@@ -2,8 +2,9 @@ import { createContext, useContext } from 'react';
 
 interface IAnalyticsContext {
   startTime: number | undefined;
-
   setStartTime: (val: number | undefined) => void;
+  meaningfulSession: boolean;
+  setMeaningfulSession: (val: boolean) => void;
 }
 
 const AnalyticsContext = createContext<IAnalyticsContext | undefined>(undefined);

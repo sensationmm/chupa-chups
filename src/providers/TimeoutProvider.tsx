@@ -20,7 +20,7 @@ export function TimeoutProvider({ children }: ITimeoutProvider) {
   const [showIdleModal, setShowIdleModal] = useState<boolean>(false);
   const stillThereTimeout = useRef<NodeJS.Timeout>();
 
-  const { startTime, setStartTime } = useAnalyticsContext();
+  const { startTime, setStartTime, setMeaningfulSession } = useAnalyticsContext();
 
   const clearIdle = () => {
     clearTimeout(stillThereTimeout.current);
@@ -59,6 +59,7 @@ export function TimeoutProvider({ children }: ITimeoutProvider) {
     if (stillThereCountdown === 0) {
       startTime && endSession(startTime, setStartTime);
       clearIdle();
+      setMeaningfulSession(false);
       window.location.href = '/';
     }
   }, [navigate, stillThereCountdown]);

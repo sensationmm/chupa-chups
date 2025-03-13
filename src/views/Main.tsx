@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import ReactGA from 'react-ga4';
 
 import { canvasConstraints } from 'src/config/camera';
+import { useAnalyticsContext } from 'src/context/AnalyticsContext';
 import { useFaceDetectionContext } from 'src/context/FaceDetectionContext';
 import drawOnCanvas from 'src/utils/canvas';
 import { loadModel } from 'src/utils/tensorflowModel';
@@ -34,6 +36,7 @@ const _init_state = {
 
 const Main = () => {
   const { webcamRef, boundingBox } = useFaceDetectionContext();
+  const { meaningfulSession, setMeaningfulSession } = useAnalyticsContext();
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [emotion, setEmotion] = useState<IEmotion | undefined>('neutral');
@@ -120,8 +123,18 @@ const Main = () => {
     }
   };
 
+  const trackMeaningfulSession = () => {
+    if (!meaningfulSession) {
+      ReactGA.event({
+        action: 'Session Meaningful',
+        category: 'Session',
+      });
+      setMeaningfulSession(true);
+    }
+  };
+
   return (
-    <Styled.Container>
+    <Styled.Container onClick={trackMeaningfulSession}>
       <Styled.ChupBot>
         <Styled.ChupBotHead style={{ left: location.x, top: location.y }}>{getEmotion(emotion)}</Styled.ChupBotHead>
         <canvas
